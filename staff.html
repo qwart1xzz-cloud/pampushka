@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Панель сотрудника — Сладкая жизнь</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #faf6f1;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    /* ---------- header ---------- */
+
+    .header {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #c8a97e;
+    }
+
+    .header .branch-label {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    .header button {
+      background: transparent;
+      border: 1px solid #c8a97e;
+      color: #c8a97e;
+      padding: 6px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .header button:hover {
+      background: #c8a97e;
+      color: #1a1a1a;
+    }
+
+    /* ---------- login ---------- */
+
+    .login-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 70px);
+      padding: 24px;
+    }
+
+    .login-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px 36px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+      text-align: center;
+      color: #1a1a1a;
+    }
+
+    .login-card label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #555;
+    }
+
+    .login-card select,
+    .login-card input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      background: #faf6f1;
+      color: #1a1a1a;
+    }
+
+    .login-card select:focus,
+    .login-card input:focus {
+      outline: none;
+      border-color: #c8a97e;
+    }
+
+    .login-card .btn {
+      width: 100%;
+      padding: 12px;
+      background: #c8a97e;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .login-card .btn:hover {
+      background: #a8855a;
+    }
+
+    .login-error {
+      color: #d9534f;
+      text-align: center;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* ---------- dashboard ---------- */
+
+    .dashboard {
+      display: none;
+      padding: 24px 32px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .dashboard-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .order-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .order-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .order-number {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .order-meta {
+      font-size: 0.82rem;
+      color: #888;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-new        { background: #c8a97e22; color: #a8855a; }
+    .badge-preparing   { background: #3b82f622; color: #2563eb; }
+    .badge-ready       { background: #22c55e22; color: #16a34a; }
+    .badge-completed   { background: #9ca3af22; color: #6b7280; }
+    .badge-cancelled   { background: #ef444422; color: #dc2626; }
+
+    .order-customer {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .order-type {
+      font-size: 0.82rem;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+
+    .items-table th {
+      text-align: left;
+      font-weight: 500;
+      color: #888;
+      border-bottom: 1px solid #eee;
+      padding: 4px 0;
+    }
+
+    .items-table td {
+      padding: 4px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+
+    .items-table .price-col {
+      text-align: right;
+    }
+
+    .order-total {
+      font-weight: 600;
+      text-align: right;
+      margin-bottom: 12px;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .order-actions button {
+      padding: 6px 16px;
+      border-radius: 6px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .order-actions button:hover {
+      opacity: 0.85;
+    }
+
+    .btn-next {
+      background: #c8a97e;
+      color: #fff;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid #ef4444 !important;
+      color: #ef4444;
+    }
+
+    .no-orders {
+      text-align: center;
+      color: #aaa;
+      padding: 40px 0;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- responsive ---------- */
+
+    @media (max-width: 600px) {
+      .header {
+        padding: 14px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .header h1 {
+        font-size: 1.1rem;
+      }
+
+      .dashboard {
+        padding: 16px;
+      }
+
+      .order-card {
+        padding: 16px;
+      }
+
+      .login-card {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>Сладкая жизнь</h1>
+    <span class="branch-label" id="headerBranch"></span>
+    <button id="logoutBtn" style="display:none" onclick="logout()">Выйти</button>
+  </div>
+
+  <!-- Login -->
+  <div class="login-wrapper" id="loginSection">
+    <div class="login-card">
+      <h2>Вход для сотрудников</h2>
+      <p class="login-error" id="loginError">Неверный пароль</p>
+      <label for="branchSelect">Филиал</label>
+      <select id="branchSelect">
+        <option value="">Загрузка...</option>
+      </select>
+      <label for="passwordInput">Пароль</label>
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Введите пароль"
+        autocomplete="current-password"
+      />
+      <button class="btn" onclick="doLogin()">Войти</button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard" id="dashboardSection">
+    <h2 class="dashboard-title">Заказы</h2>
+    <div class="orders-list" id="ordersList">
+      <p class="no-orders">Загрузка заказов...</p>
+    </div>
+  </div>
+
+  <script>
+    const ORDER_TYPE_LABELS = {
+      delivery: 'Доставка',
+      dine_in: 'В кафе',
+      takeaway: 'С собой',
+    };
+
+    const STATUS_LABELS = {
+      new: 'Новый',
+      preparing: 'Готовится',
+      ready: 'Готов',
+      completed: 'Выполнен',
+      cancelled: 'Отменён',
+    };
+
+    const NEXT_STATUS = {
+      new: 'preparing',
+      preparing: 'ready',
+      ready: 'completed',
+    };
+
+    let currentBranchId = null;
+    let refreshTimer = null;
+
+    // ---------- init ----------
+
+    async function init() {
+      // Check existing session
+      try {
+        const r = await fetch('/api/staff/check');
+        if (r.ok) {
+          // Session alive — we still need branch_id from somewhere; re-login required after server restart
+        }
+      } catch (_) {}
+
+      await loadBranches();
+    }
+
+    async function loadBranches() {
+      try {
+        const res = await fetch('/api/branches');
+        const branches = await res.json();
+        const sel = document.getElementById('branchSelect');
+        sel.innerHTML = '';
+        if (branches.length === 0) {
+          sel.innerHTML = '<option value="">Нет филиалов</option>';
+          return;
+        }
+        branches.forEach((b) => {
+          const opt = document.createElement('option');
+          opt.value = b.id;
+          opt.textContent = `${b.name} — ${b.address}`;
+          sel.appendChild(opt);
+        });
+      } catch (e) {
+        console.error('loadBranches error:', e);
+      }
+    }
+
+    // ---------- login / logout ----------
+
+    async function doLogin() {
+      const branch_id = Number(document.getElementById('branchSelect').value);
+      const password = document.getElementById('passwordInput').value.trim();
+      const errEl = document.getElementById('loginError');
+      errEl.style.display = 'none';
+
+      if (!branch_id || !password) {
+        errEl.textContent = 'Заполните все поля';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/staff/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password, branch_id }),
+        });
+
+        if (!res.ok) {
+          errEl.textContent = 'Неверный пароль';
+          errEl.style.display = 'block';
+          return;
+        }
+
+        const data = await res.json();
+        currentBranchId = branch_id;
+
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('dashboardSection').style.display = 'block';
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+        document.getElementById('headerBranch').textContent = data.branch_name || '';
+
+        loadOrders();
+        refreshTimer = setInterval(loadOrders, 15000);
+      } catch (e) {
+        console.error('login error:', e);
+        errEl.textContent = 'Ошибка соединения';
+        errEl.style.display = 'block';
+      }
+    }
+
+    function logout() {
+      currentBranchId = null;
+      if (refreshTimer) clearInterval(refreshTimer);
+      document.getElementById('loginSection').style.display = '';
+      document.getElementById('dashboardSection').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'none';
+      document.getElementById('headerBranch').textContent = '';
+      document.getElementById('passwordInput').value = '';
+    }
+
+    // ---------- orders ----------
+
+    async function loadOrders() {
+      if (!currentBranchId) return;
+      try {
+        const res = await fetch(`/api/staff/orders?branch_id=${currentBranchId}`);
+        if (!res.ok) {
+          if (res.status === 401) {
+            logout();
+            return;
+          }
+          throw new Error('fetch failed');
+        }
+        const orders = await res.json();
+        renderOrders(orders);
+      } catch (e) {
+        console.error('loadOrders error:', e);
+      }
+    }
+
+    function renderOrders(orders) {
+      const container = document.getElementById('ordersList');
+
+      if (!orders.length) {
+        container.innerHTML = '<p class="no-orders">Заказов пока нет</p>';
+        return;
+      }
+
+      container.innerHTML = orders
+        .map((o) => {
+          const time = new Date(o.created_at).toLocaleString('ru-RU', {
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+
+          const statusClass = `badge-${o.status}`;
+          const statusLabel = STATUS_LABELS[o.status] || o.status;
+          const typeLabel = ORDER_TYPE_LABELS[o.order_type] || o.order_type;
+
+          const itemsRows = (o.items || [])
+            .map(
+              (it) =>
+                `<tr>
+                  <td>${escHtml(it.name)}</td>
+                  <td>${it.qty} шт.</td>
+                  <td class="price-col">${it.price} ₸</td>
+                </tr>`
+            )
+            .join('');
+
+          const nextStatus = NEXT_STATUS[o.status];
+          let actions = '';
+          if (nextStatus) {
+            actions += `<button class="btn-next" onclick="changeStatus(${o.id},'${nextStatus}')">${STATUS_LABELS[nextStatus]}</button>`;
+          }
+          if (o.status !== 'completed' && o.status !== 'cancelled') {
+            actions += `<button class="btn-cancel" onclick="changeStatus(${o.id},'cancelled')">Отменить</button>`;
+          }
+
+          return `
+            <div class="order-card">
+              <div class="order-header">
+                <span class="order-number">Заказ #${o.id}</span>
+                <span class="badge ${statusClass}">${statusLabel}</span>
+              </div>
+              <div class="order-customer"><strong>${escHtml(o.customer_name)}</strong></div>
+              <div class="order-type">${typeLabel} &middot; ${time}</div>
+              <table class="items-table">
+                <thead><tr><th>Позиция</th><th>Кол-во</th><th class="price-col">Цена</th></tr></thead>
+                <tbody>${itemsRows}</tbody>
+              </table>
+              <div class="order-total">Итого: ${o.total} ₸</div>
+              <div class="order-actions">${actions}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    async function changeStatus(orderId, status) {
+      try {
+        const res = await fetch(`/api/staff/orders/${orderId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status }),
+        });
+        if (res.ok) loadOrders();
+      } catch (e) {
+        console.error('changeStatus error:', e);
+      }
+    }
+
+    function escHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    // ---------- start ----------
+    init();
+  </script>
+</body>
+</html>

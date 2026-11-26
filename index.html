@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сладкая жизнь — La Dolce Vita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ========== ЭКРАН ВХОДА ========== -->
+    <div class="page page--login active" id="pageLogin">
+        <div class="login-wrapper">
+            <div class="login-card">
+                <p class="login-subtitle">La Dolce Vita</p>
+                <h1 class="login-title">Сладкая жизнь</h1>
+                <p class="login-handle">@sladkaya_jizn_astana</p>
+                <form class="login-form" id="loginForm" autocomplete="off">
+                    <div class="login-field">
+                        <label for="loginName">Ваше имя</label>
+                        <input type="text" id="loginName" placeholder="Введите имя" required maxlength="60">
+                    </div>
+                    <div class="login-field">
+                        <label for="loginBranch">Филиал</label>
+                        <select id="loginBranch" required>
+                            <option value="">Загрузка...</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="login-btn">Войти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== КОРЗИНА (левый верхний угол) ========== -->
+    <div class="cart-wrapper" id="cartWrapper" style="display:none;">
+        <button class="cart-toggle" id="cartToggle" aria-label="Корзина">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <div class="cart-panel" id="cartPanel">
+            <div class="cart-header">
+                <h3>Ваш заказ</h3>
+                <button class="cart-close" id="cartClose">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="cart-empty">Корзина пуста</p>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display:none;">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span id="cartTotal">0 тг</span>
+                </div>
+                <button class="cart-send-btn" id="cartSend">Отправить заказ</button>
+                <button class="cart-clear-btn" id="cartClear">Очистить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ГЛАВНАЯ СТРАНИЦА ========== -->
+    <main class="page page--home" id="pageHome">
+
+        <!-- Герой -->
+        <section class="hero">
+            <div class="hero__overlay"></div>
+            <img src="images/hero.jpg" alt="Интерьер кафе Сладкая жизнь" class="hero__img" id="heroImg">
+            <div class="hero__content">
+                <p class="hero__subtitle">La Dolce Vita</p>
+                <h1 class="hero__title">Сладкая жизнь</h1>
+                <p class="hero__handle">@sladkaya_jizn_astana</p>
+            </div>
+        </section>
+
+        <!-- Адрес -->
+        <section class="address-section">
+            <div class="address-card">
+                <div class="address-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="address-label">Наш адрес</p>
+                    <p class="address-text">Сарайшык, 8</p>
+                    <p class="address-city">Астана</p>
+                </div>
+            </div>
+            <div class="address-info">
+                <p>🕐 Комбо-обед: Пн–Чт, 12:00–16:00 — 3 650 тг</p>
+                <p>📱 Заказ тортов через WhatsApp</p>
+                <p>🚗 Доставка курьером Яндекс</p>
+            </div>
+        </section>
+
+        <!-- Выбор категории -->
+        <section class="categories-section">
+            <h2 class="section-heading">Наше меню</h2>
+            <div class="categories">
+                <button class="category-card" data-category="dishes">
+                    <div class="category-card__icon">🍝</div>
+                    <h3 class="category-card__title">Блюда</h3>
+                    <p class="category-card__desc">Завтраки, супы, пасты, пицца и горячее</p>
+                </button>
+                <button class="category-card" data-category="desserts">
+                    <div class="category-card__icon">🍰</div>
+                    <h3 class="category-card__title">Десерты</h3>
+                    <p class="category-card__desc">Торты, пирожные и фирменные сладости</p>
+                </button>
+                <button class="category-card" data-category="drinks">
+                    <div class="category-card__icon">☕</div>
+                    <h3 class="category-card__title">Напитки</h3>
+                    <p class="category-card__desc">Кофе, чай, лимонады, смузи и фреши</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>© 2026 Сладкая жизнь · Астана · Сарайшык, 8</p>
+            <p class="footer__handle">@sladkaya_jizn_astana</p>
+        </footer>
+    </main>
+
+    <!-- ========== СТРАНИЦА МЕНЮ ========== -->
+    <main class="page page--menu" id="pageMenu">
+        <!-- Верхняя панель: категории (Блюда/Десерты/Напитки) -->
+        <div class="top-bar">
+            <button class="top-bar__back" id="backBtn" aria-label="Назад">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <div class="top-bar__categories">
+                <button class="top-cat" data-category="dishes">
+                    <span class="top-cat__icon">🍝</span>
+                    <span class="top-cat__label">Блюда</span>
+                </button>
+                <button class="top-cat" data-category="desserts">
+                    <span class="top-cat__icon">🍰</span>
+                    <span class="top-cat__label">Десерты</span>
+                </button>
+                <button class="top-cat" data-category="drinks">
+                    <span class="top-cat__icon">☕</span>
+                    <span class="top-cat__label">Напитки</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Подкатегории (табы) -->
+        <div class="subcategory-tabs" id="subcategoryTabs"></div>
+
+        <!-- Сетка блюд -->
+        <div class="menu-grid" id="menuGrid"></div>
+    </main>
+
+    <!-- ========== СТРАНИЦА ОФОРМЛЕНИЯ ЗАКАЗА ========== -->
+    <main class="page page--order" id="pageOrder">
+        <div class="order-wrapper">
+            <button class="order-back" id="orderBack">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Назад к меню
+            </button>
+
+            <h2 class="order-title">Ваш заказ</h2>
+            <p class="order-customer" id="orderCustomerName"></p>
+
+            <!-- Список заказанного -->
+            <div class="order-items-list" id="orderItemsList"></div>
+
+            <div class="order-total-row">
+                <span>Итого</span>
+                <span id="orderTotal">0 тг</span>
+            </div>
+
+            <!-- Выбор типа -->
+            <h3 class="order-section-title">Как хотите получить?</h3>
+            <div class="order-type-buttons" id="orderTypeButtons">
+                <button class="order-type-btn" data-type="delivery">
+                    <span class="order-type-icon">🚗</span>
+                    <span class="order-type-label">Доставка</span>
+                    <span class="order-type-desc">Курьером Яндекс</span>
+                </button>
+                <button class="order-type-btn" data-type="in_cafe">
+                    <span class="order-type-icon">🏠</span>
+                    <span class="order-type-label">В кафе</span>
+                    <span class="order-type-desc">Сарайшык, 8</span>
+                </button>
+            </div>
+
+            <!-- Дополнительный выбор при "В кафе" -->
+            <div class="order-cafe-sub" id="orderCafeSub" style="display:none;">
+                <h4 class="order-sub-title">Уточните:</h4>
+                <div class="order-type-buttons order-type-buttons--small">
+                    <button class="order-type-btn order-type-btn--small" data-subtype="dine_in">
+                        <span class="order-type-icon">🍽</span>
+                        <span class="order-type-label">На месте</span>
+                    </button>
+                    <button class="order-type-btn order-type-btn--small" data-subtype="takeaway">
+                        <span class="order-type-icon">📦</span>
+                        <span class="order-type-label">С собой</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Кнопка заказа -->
+            <button class="order-submit-btn" id="orderSubmit" disabled>Заказать</button>
+        </div>
+    </main>
+
+    <!-- ========== СТРАНИЦА ПОДТВЕРЖДЕНИЯ ========== -->
+    <main class="page page--done" id="pageDone">
+        <div class="done-wrapper">
+            <div class="done-check">✓</div>
+            <h2 class="done-title">Заказ оформлен!</h2>
+            <p class="done-text">Заказ <strong id="doneOrderId">#0</strong> принят</p>
+            <p class="done-subtext" id="doneOrderType"></p>
+            <button class="done-btn" id="doneBtn">Вернуться в меню</button>
+        </div>
+    </main>
+
+    <!-- Анимация добавления в корзину -->
+    <div class="cart-fly" id="cartFly">+1</div>
+
+    <script src="js/menu-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
