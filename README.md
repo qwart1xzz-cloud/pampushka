@@ -1,95 +1,67 @@
-# 🍰 Сладкая жизнь — Веб-сайт кафе
+# Pampushka — сайт и кабинет сотрудников
 
-## Быстрый старт
+MVP пекарни: клиентский сайт на HTML/CSS/JavaScript, API на FastAPI, PostgreSQL и отдельная панель сотрудников.
 
-### 1. Установить Node.js
-```bash
-brew install node        # macOS с Homebrew
-# или скачать с https://nodejs.org (LTS версия)
+## Быстрый запуск
+
+1. Создайте локальную конфигурацию и замените все значения `change-me` / `replace-...`:
+
+   ```sh
+   cp .env.example .env
+   python3 -c 'import secrets; print(secrets.token_urlsafe(48))'
+   ```
+
+   Скопируйте сгенерированный секрет в `SESSION_SECRET`. Установите надёжный `POSTGRES_PASSWORD`, тот же пароль укажите в `DATABASE_URL`, а для локального входа задайте собственный `SEED_STAFF_PASSWORD`. `.env` исключён из Git.
+
+2. Запустите PostgreSQL через Docker Compose:
+
+   ```sh
+   docker compose up -d db
+   ```
+
+3. Создайте окружение, установите зависимости и запустите API:
+
+   ```sh
+   python3 -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt
+   .venv/bin/python -m uvicorn backend.main:app --reload
+   ```
+
+   При первом запуске API автоматически создаст таблицы, добавит каталог и филиал-заглушку. При `SEED_DEMO_DATA=true` появятся демонстрационные заказы. Откройте:
+
+   - Клиентский сайт: <http://localhost:8000/>
+   - Кабинет сотрудников: <http://localhost:8000/staff>
+   - OpenAPI: <http://localhost:8000/docs>
+
+   Для локального входа используйте email и пароль из `SEED_STAFF_EMAIL` / `SEED_STAFF_PASSWORD` в `.env`. Учётная запись создаётся при первом запуске; её пароль не сбрасывается автоматически при последующих запусках.
+
+## Каталог
+
+Каталог клиентского интерфейса находится в `js/menu-data.js`, а начальные записи базы — в `backend/seed_data.py`. При замене фотографий или цен обновите соответствующее поле `image` или `price` в обоих наборах; существующие записи БД при старте намеренно не перезаписываются. Добавьте локальные файлы в `images/` и используйте путь вида `images/samsa.jpg`.
+
+## Что входит в MVP
+
+- Клиентский каталог загружается из API; корзина остаётся в `localStorage`.
+- Для заказа нужны имя, телефон, время, а для доставки — адрес, для самовывоза — филиал.
+- Сумму заказа рассчитывает сервер по актуальным ценам из PostgreSQL, а не по данным браузера.
+- Кабинет защищён входом с хешированием паролей и подписанной HttpOnly-сессией. Роли проверяются на сервере и определяют видимые разделы; для рабочих изменяющих запросов требуется CSRF-заголовок.
+- Заказы имеют фильтрацию, поиск, постраничную выдачу, историю статусов и разрешённые переходы.
+- Статусы низких остатков и производственных задач показаны как нулевые до реализации этих модулей. Остальные разделы панели — навигационный каркас.
+- Kaspi/Jusan не подключены к платёжным шлюзам: заказ сохраняется со статусом оплаты `simulated`.
+- Для production задайте случайный `SESSION_SECRET`, `COOKIE_SECURE=true`, `SEED_DEMO_DATA=false` и используйте HTTPS. Не используйте демонстрационные учётные данные.
+
+## API MVP
+
+- `GET /api/v1/menu`, `GET /api/v1/branches`
+- `POST /api/v1/orders`
+- `POST /api/v1/auth/login`, `GET /api/v1/auth/me`, `POST /api/v1/auth/logout`
+- `GET /api/v1/dashboard/summary`
+- `GET /api/v1/staff/orders` — поиск, фильтры, `offset` / `limit`
+- `GET /api/v1/staff/orders/{id}`, `PATCH /api/v1/staff/orders/{id}/status`
+
+## Проверки
+
+```sh
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -q backend/tests
 ```
-
-### 2. Установить PostgreSQL (опционально — сайт работает и без него)
-```bash
-brew install postgresql@15
-brew services start postgresql@15
-createdb sladkaya_zhizn
-```
-
-### 3. Запустить сервер
-```bash
-cd /Users/a123/Downloads/ATmyway
-./start.sh
-```
-
-Или вручную:
-```bash
-npm install
-node init-db.js    # создать таблицы и добавить филиал
-node server.js     # запустить сервер
-```
-
-### 4. Открыть сайт
-- **Сайт клиентов:** http://localhost:3000
-- **Панель сотрудника:** http://localhost:3000/staff
-
----
-
-## 🔐 Пароль сотрудника
-```
-admin123
-```
-Изменить можно в `init-db.js` (строка `bcrypt.hash('admin123', 10)`)
-
----
-
-## 📁 Структура проекта
-
-```
-ATmyway/
-├── index.html          — SPA сайт клиентов
-├── staff.html          — Панель сотрудников  
-├── server.js           — Express бэкенд
-├── init-db.js          — Инициализация PostgreSQL
-├── package.json        — npm зависимости
-├── start.sh            — Скрипт запуска
-├── .env                — Конфигурация (DATABASE_URL, PORT)
-├── css/
-│   └── style.css       — Стили (итальянский дизайн)
-├── js/
-│   ├── app.js          — Логика SPA
-│   └── menu-data.js    — Данные меню
-└── images/
-    ├── hero.jpg         ← ЗАМЕНИТЕ на фото интерьера!
-    ├── dishes/
-    ├── desserts/
-    └── drinks/
-```
-
----
-
-## 📸 Добавление фотографий
-
-Положите фото в соответствующие папки. Имена файлов указаны в `js/menu-data.js`:
-- `images/hero.jpg` — фото интерьера кафе для главной страницы
-- `images/dishes/pasta-chicken.jpg` — фото пасты с курицей
-- и т.д.
-
----
-
-## 🌐 Оффлайн-режим
-
-Сайт работает **без сервера** — достаточно открыть `index.html` в браузере.  
-В оффлайн-режиме заказы не сохраняются в БД, но весь UI полностью функционален.
-
----
-
-## API
-
-| Метод | URL | Описание |
-|-------|-----|----------|
-| `GET` | `/api/branches` | Список филиалов |
-| `POST` | `/api/login` | Вход клиента `{name, branch_id}` |
-| `POST` | `/api/orders` | Создать заказ |
-| `POST` | `/api/staff/login` | Вход сотрудника `{password, branch_id}` |
-| `GET` | `/api/staff/orders?branch_id=1` | Заказы филиала |
-| `PATCH` | `/api/staff/orders/:id/status` | Изменить статус |

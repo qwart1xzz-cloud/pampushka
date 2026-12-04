@@ -1,508 +1,1062 @@
-/* ============================================================
-   Сладкая жизнь — app.js  v2
-   Полная SPA: логин → главная → меню → оформление → подтверждение
-   ============================================================ */
-(function () {
-  'use strict';
-
-  /* ─────────────────────────── DOM ─────────────────────────── */
-  const pageLogin   = document.getElementById('pageLogin');
-  const pageHome    = document.getElementById('pageHome');
-  const pageMenu    = document.getElementById('pageMenu');
-  const pageOrder   = document.getElementById('pageOrder');
-  const pageDone    = document.getElementById('pageDone');
-
-  const loginForm   = document.getElementById('loginForm');
-  const loginName   = document.getElementById('loginName');
-  const loginBranch = document.getElementById('loginBranch');
-
-  const cartWrapper = document.getElementById('cartWrapper');
-  const cartToggle  = document.getElementById('cartToggle');
-  const cartPanel   = document.getElementById('cartPanel');
-  const cartClose   = document.getElementById('cartClose');
-  const cartItems   = document.getElementById('cartItems');
-  const cartFooter  = document.getElementById('cartFooter');
-  const cartTotal   = document.getElementById('cartTotal');
-  const cartBadge   = document.getElementById('cartBadge');
-  const cartSend    = document.getElementById('cartSend');
-  const cartClear   = document.getElementById('cartClear');
-  const cartFly     = document.getElementById('cartFly');
-
-  const backBtn     = document.getElementById('backBtn');
-  const subTabs     = document.getElementById('subcategoryTabs');
-  const menuGrid    = document.getElementById('menuGrid');
-
-  const orderBack   = document.getElementById('orderBack');
-  const orderCustomerName = document.getElementById('orderCustomerName');
-  const orderItemsList    = document.getElementById('orderItemsList');
-  const orderTotalEl      = document.getElementById('orderTotal');
-  const orderCafeSub      = document.getElementById('orderCafeSub');
-  const orderSubmit       = document.getElementById('orderSubmit');
-
-  const doneOrderId   = document.getElementById('doneOrderId');
-  const doneOrderType = document.getElementById('doneOrderType');
-  const doneBtn       = document.getElementById('doneBtn');
-
-  /* ─────────────────────── Состояние ───────────────────────── */
-  let customer        = null;   // { name, branch_id, branch_name }
-  let cart            = [];     // [{ id, name, price, qty }]
-  let currentCategory = null;
-  let currentSubcategory = null;
-  let selectedOrderType  = null; // 'delivery' | 'dine_in' | 'takeaway'
-
-  const PLACEHOLDER_EMOJI = { dishes:'🍝', desserts:'🍰', drinks:'☕' };
-
-  /* ══════════════════════════════════════════════════════════
-     УТИЛИТЫ
-  ══════════════════════════════════════════════════════════ */
-  function formatPrice(n) {
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const translations = {
+  ru: {
+    pageTitle: "Pampushka — Домашняя выпечка",
+    metaDescription: "Домашняя халал-выпечка и кулинария в Астане. Заказывайте Pampushka онлайн.",
+    brandHome: "Pampushka — на главную",
+    languageGroup: "Язык сайта",
+    sinceAlways: "Астана · всегда рядом",
+    navHome: "Главная",
+    navMenu: "Меню",
+    mainNavigation: "Основная навигация",
+    cart: "Корзина",
+    cartEmpty: "Пока здесь пусто. Самое время выбрать что-нибудь к чаю.",
+    browseMenu: "Перейти в меню",
+    next: "Дальше",
+    heroEyebrow: "Тёплый привет из Астаны",
+    heroSubtitle: "Домашняя выпечка",
+    heroDescription: "Готовим с заботой, печём каждый день и бережно привозим к вашему столу.",
+    halal: "Халал · приготовлено с заботой",
+    galleryTitle: "Только из печи",
+    galleryHint: "Наведите курсор или коснитесь карточки",
+    seeMenu: "Посмотреть меню",
+    findOnMap: "Найти нас на карте",
+    infoTitle: "Pampushka — с любовью к домашнему",
+    natural: "Натуральная и халал-выпечка",
+    homeTaste: "Домашний вкус и качество",
+    hours: "Ежедневно, с 8:00 до 22:00",
+    dailyDelivery: "Заказы и доставка — каждый день",
+    orderPhone: "Заказ и доставка",
+    callCenter: "Колл-центр",
+    followUs: "Мы в соцсетях",
+    footerTagline: "Домашняя выпечка",
+    menuTitle: "Меню, приготовленное с душой",
+    menuLead: "Свежая выпечка и домашние любимцы — выбирайте, а мы приготовим.",
+    addToCart: "Добавить в корзину",
+    featuredLabel: "Любимое",
+    checkoutTitle: "Оформление заказа",
+    checkoutLead: "Проверьте состав и выберите, как получить заказ.",
+    customerName: "Ваше имя",
+    namePlaceholder: "Имя и фамилия",
+    customerPhone: "Номер телефона",
+    phonePlaceholder: "+7 (___) ___ __ __",
+    preferredTime: "Удобное время",
+    deliveryAddress: "Адрес доставки",
+    addressPlaceholder: "Улица, дом, квартира",
+    branch: "Филиал для самовывоза",
+    branchPlaceholder: "Выберите филиал",
+    orderComment: "Комментарий к заказу",
+    commentPlaceholder: "Пожелания к заказу (необязательно)",
+    continueToPayment: "Продолжить к оплате",
+    orderSubmitError: "Не удалось отправить заказ. Проверьте соединение и попробуйте ещё раз.",
+    menuLoadError: "Не удалось загрузить актуальное меню. Обновите страницу или попробуйте позже.",
+    detailsRequired: "Заполните данные для заказа перед оплатой.",
+    orderDetails: "Ваш заказ",
+    quantity: "Количество",
+    total: "Итого",
+    chooseFulfillment: "Как вам удобнее?",
+    delivery: "Доставка",
+    deliveryHint: "Привезём ваш заказ по адресу",
+    onSite: "На месте",
+    onSiteHint: "Заберёте заказ в пекарне",
+    backToMenu: "Вернуться в меню",
+    emptyOrder: "В корзине пока нет товаров.",
+    paymentTitle: "Подтверждение и оплата",
+    orderType: "Способ получения",
+    placeOrder: "Оформить заказ",
+    paymentInstructions: "Выберите удобный способ оплаты. Сейчас оплата демонстрационная.",
+    payKaspi: "Оплатить с Kaspi",
+    payJusan: "Оплатить с Jusan",
+    success: "Заказ отправлен успешно! Мы вас ценим ❤️",
+    added: "Добавлено",
+    fulfillmentRequired: "Сначала выберите способ получения заказа.",
+    chooseFulfillmentAction: "Выбрать способ получения",
+    onlinePayment: "Оплата",
+    demoPayment: "Оплата будет имитирована для демонстрации сайта.",
+    itemsCount: "тов.",
+    closeCart: "Закрыть корзину",
+    continueShopping: "Продолжить покупки",
+    sum: "Сумма заказа",
+    mapLabel: "Открыть Pampushka на карте 2ГИС"
+  },
+  kk: {
+    pageTitle: "Pampushka — Үйде пісірілген нан өнімдері",
+    metaDescription: "Астанадағы үйде дайындалған халал нан өнімдері мен тағамдар. Pampushka-ға онлайн тапсырыс беріңіз.",
+    brandHome: "Pampushka — басты бетке",
+    languageGroup: "Сайт тілі",
+    sinceAlways: "Астана · әрдайым жаныңызда",
+    navHome: "Басты бет",
+    navMenu: "Мәзір",
+    mainNavigation: "Негізгі навигация",
+    cart: "Себет",
+    cartEmpty: "Әзірше бос. Шайға дәмді бірдеңе таңдаңыз.",
+    browseMenu: "Мәзірге өту",
+    next: "Әрі қарай",
+    heroEyebrow: "Астанадан ыстық сәлем",
+    heroSubtitle: "Үйде пісірілген нан өнімдері",
+    heroDescription: "Қамқорлықпен дайындаймыз, күн сайын пісіреміз және дастарханыңызға жеткіземіз.",
+    halal: "Халал · ықыласпен дайындалған",
+    galleryTitle: "Жаңа піскен",
+    galleryHint: "Карточкаға меңзерді апарыңыз немесе түртіңіз",
+    seeMenu: "Мәзірді көру",
+    findOnMap: "Картадан табу",
+    infoTitle: "Pampushka — үйдің жылылығымен",
+    natural: "Табиғи және халал нан өнімдері",
+    homeTaste: "Үй дәмі мен сапасы",
+    hours: "Күн сайын, 8:00-ден 22:00-ге дейін",
+    dailyDelivery: "Тапсырыс және жеткізу күн сайын",
+    orderPhone: "Тапсырыс және жеткізу",
+    callCenter: "Байланыс орталығы",
+    followUs: "Әлеуметтік желілерде",
+    footerTagline: "Үйде пісірілген",
+    menuTitle: "Ықыласпен дайындалған мәзір",
+    menuLead: "Күн сайынғы жаңа піскен өнімдер мен сүйікті дәмдеріңізді таңдаңыз.",
+    addToCart: "Себетке қосу",
+    featuredLabel: "Таңдаулы",
+    checkoutTitle: "Тапсырысты рәсімдеу",
+    checkoutLead: "Тапсырысты тексеріп, алу жолын таңдаңыз.",
+    customerName: "Аты-жөніңіз",
+    namePlaceholder: "Аты және тегі",
+    customerPhone: "Телефон нөмірі",
+    phonePlaceholder: "+7 (___) ___ __ __",
+    preferredTime: "Қолайлы уақыт",
+    deliveryAddress: "Жеткізу мекенжайы",
+    addressPlaceholder: "Көше, үй, пәтер",
+    branch: "Алып кететін бөлімше",
+    branchPlaceholder: "Бөлімшені таңдаңыз",
+    orderComment: "Тапсырысқа түсініктеме",
+    commentPlaceholder: "Тапсырысқа тілек (міндетті емес)",
+    continueToPayment: "Төлемге өту",
+    orderSubmitError: "Тапсырысты жіберу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.",
+    menuLoadError: "Мәзірді жүктеу мүмкін болмады. Бетті жаңартыңыз немесе кейінірек қайталап көріңіз.",
+    detailsRequired: "Төлем алдында тапсырыс деректерін толтырыңыз.",
+    orderDetails: "Тапсырысыңыз",
+    quantity: "Саны",
+    total: "Барлығы",
+    chooseFulfillment: "Қалай алған ыңғайлы?",
+    delivery: "Жеткізу",
+    deliveryHint: "Тапсырысыңызды мекенжайыңызға жеткіземіз",
+    onSite: "Орнында",
+    onSiteHint: "Тапсырысты наубайханадан алып кетіңіз",
+    backToMenu: "Мәзірге қайту",
+    emptyOrder: "Себетте әзірше тауар жоқ.",
+    paymentTitle: "Растау және төлем",
+    orderType: "Алу тәсілі",
+    placeOrder: "Тапсырысты рәсімдеу",
+    paymentInstructions: "Ыңғайлы төлем тәсілін таңдаңыз. Қазір төлем тек көрсетілім үшін.",
+    payKaspi: "Kaspi арқылы төлеу",
+    payJusan: "Jusan арқылы төлеу",
+    success: "Тапсырыс сәтті жіберілді! Сізді бағалаймыз ❤️",
+    added: "Себетке қосылды",
+    fulfillmentRequired: "Алдымен тапсырысты алу тәсілін таңдаңыз.",
+    chooseFulfillmentAction: "Алу тәсілін таңдау",
+    onlinePayment: "Төлем",
+    demoPayment: "Сайтты көрсету үшін төлем имитацияланады.",
+    itemsCount: "дана",
+    closeCart: "Себетті жабу",
+    continueShopping: "Сатып алуды жалғастыру",
+    sum: "Тапсырыс сомасы",
+    mapLabel: "Pampushka-ны 2ГИС картасынан ашу"
+  },
+  en: {
+    pageTitle: "Pampushka — Homemade Bakery",
+    metaDescription: "Homemade halal bakery and food in Astana. Order from Pampushka online.",
+    brandHome: "Pampushka — home",
+    languageGroup: "Site language",
+    sinceAlways: "Astana · always nearby",
+    navHome: "Home",
+    navMenu: "Menu",
+    mainNavigation: "Main navigation",
+    cart: "Cart",
+    cartEmpty: "Nothing here yet. Pick something lovely for tea.",
+    browseMenu: "Browse the menu",
+    next: "Continue",
+    heroEyebrow: "A warm hello from Astana",
+    heroSubtitle: "Homemade bakery",
+    heroDescription: "Made with care, baked fresh every day, and brought thoughtfully to your table.",
+    halal: "Halal · made with care",
+    galleryTitle: "Fresh from the oven",
+    galleryHint: "Hover over or tap a treat",
+    seeMenu: "Explore the menu",
+    findOnMap: "Find us on the map",
+    infoTitle: "Pampushka — made with a homely touch",
+    natural: "Natural and halal baked goods",
+    homeTaste: "Homemade taste and quality",
+    hours: "Every day, 8:00 am – 10:00 pm",
+    dailyDelivery: "Orders and delivery every day",
+    orderPhone: "Orders and delivery",
+    callCenter: "Call centre",
+    followUs: "Follow along",
+    footerTagline: "Homemade bakery",
+    menuTitle: "A menu made with heart",
+    menuLead: "Freshly baked treats and homestyle favorites — choose yours.",
+    addToCart: "Add to cart",
+    featuredLabel: "Favorite",
+    checkoutTitle: "Checkout",
+    checkoutLead: "Review your order and choose how to receive it.",
+    customerName: "Your name",
+    namePlaceholder: "First and last name",
+    customerPhone: "Phone number",
+    phonePlaceholder: "+7 (___) ___ __ __",
+    preferredTime: "Preferred time",
+    deliveryAddress: "Delivery address",
+    addressPlaceholder: "Street, building, apartment",
+    branch: "Pickup branch",
+    branchPlaceholder: "Choose a branch",
+    orderComment: "Order comment",
+    commentPlaceholder: "Anything we should know? (optional)",
+    continueToPayment: "Continue to payment",
+    orderSubmitError: "Couldn't submit your order. Check your connection and try again.",
+    menuLoadError: "Couldn't load the current menu. Refresh the page or try again later.",
+    detailsRequired: "Complete your order details before payment.",
+    orderDetails: "Your order",
+    quantity: "Quantity",
+    total: "Total",
+    chooseFulfillment: "How would you like your order?",
+    delivery: "Delivery",
+    deliveryHint: "We’ll bring it to your address",
+    onSite: "Pick up",
+    onSiteHint: "Collect your order at the bakery",
+    backToMenu: "Back to menu",
+    emptyOrder: "Your cart is empty for now.",
+    paymentTitle: "Confirm and pay",
+    orderType: "Fulfilment",
+    placeOrder: "Place order",
+    paymentInstructions: "Choose your preferred payment method. Payments are simulated for now.",
+    payKaspi: "Pay with Kaspi",
+    payJusan: "Pay with Jusan",
+    success: "Order sent successfully! We appreciate you ❤️",
+    added: "Added",
+    fulfillmentRequired: "Choose a fulfilment method first.",
+    chooseFulfillmentAction: "Choose fulfilment",
+    onlinePayment: "Payment",
+    demoPayment: "Payment is simulated for this website demo.",
+    itemsCount: "items",
+    closeCart: "Close cart",
+    continueShopping: "Continue shopping",
+    sum: "Order total",
+    mapLabel: "Open Pampushka on 2GIS"
   }
+};
 
-  function itemId(item) {
-    return (item.name + '_' + item.price).replace(/\s+/g, '_');
+const languageLocale = { ru: "ru-RU", kk: "kk-KZ", en: "en-US" };
+const app = document.getElementById("app");
+const cartDrawer = document.getElementById("cart-drawer");
+const drawerBackdrop = document.getElementById("drawer-backdrop");
+const toast = document.getElementById("toast");
+let itemById = new Map(window.menuItems.map((item) => [item.id, item]));
+let branchOptions = [{
+  id: "astana-main",
+  name: {
+    ru: "Pampushka — Астана (адрес уточняется)",
+    kk: "Pampushka — Астана (мекенжайы нақтылануда)",
+    en: "Pampushka — Astana (address to be confirmed)"
+  },
+  address: null
+}];
+
+let language = readStorage("pampushka-language", "ru");
+if (!translations[language]) language = "ru";
+let cart = readCart();
+let fulfillment = readStorage("pampushka-fulfillment", "");
+let deliveryDetails = {};
+let paymentOptionsRevealed = false;
+let galleryTimer;
+let toastTimer;
+let drawerReturnFocus;
+let lastRenderedRouteName;
+
+function readStorage(key, fallback) {
+  try {
+    const value = window.localStorage.getItem(key);
+    return value === null ? fallback : JSON.parse(value);
+  } catch (error) {
+    console.error(`Unable to read ${key} from localStorage.`, error);
+    return fallback;
   }
+}
 
-  /* ══════════════════════════════════════════════════════════
-     НАВИГАЦИЯ
-  ══════════════════════════════════════════════════════════ */
-  function showPage(page) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    page.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+function writeStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.error(`Unable to save ${key} to localStorage.`, error);
   }
+}
 
-  /* ══════════════════════════════════════════════════════════
-     ЗАГРУЗКА ФИЛИАЛОВ
-  ══════════════════════════════════════════════════════════ */
-  async function loadBranches() {
-    try {
-      const res = await fetch('/api/branches');
-      const branches = await res.json();
-      loginBranch.innerHTML = branches.length
-        ? branches.map(b => `<option value="${b.id}">${b.name} — ${b.address}</option>`).join('')
-        : '<option value="">Нет доступных филиалов</option>';
-    } catch {
-      loginBranch.innerHTML = '<option value="1">Сладкая жизнь — Сарайшык, 8</option>';
-    }
+function removeStorage(key) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch (error) {
+    console.error(`Unable to remove ${key} from localStorage.`, error);
   }
-  loadBranches();
+}
 
-  /* ══════════════════════════════════════════════════════════
-     ЛОГИН
-  ══════════════════════════════════════════════════════════ */
-  loginForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name      = loginName.value.trim();
-    const branch_id = parseInt(loginBranch.value);
-    if (!name || !branch_id) return;
+function readCart() {
+  const stored = readStorage("pampushka-cart", {});
+  if (!stored || typeof stored !== "object" || Array.isArray(stored)) return {};
 
-    const btn = loginForm.querySelector('.login-btn');
-    btn.textContent = 'Вход...';
-    btn.disabled = true;
+  return Object.fromEntries(
+    Object.entries(stored).filter(([id, quantity]) =>
+      itemById.has(id) && Number.isInteger(quantity) && quantity > 0
+    )
+  );
+}
 
-    try {
-      const res = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, branch_id }),
-      });
-      const data = await res.json();
-      if (data.ok) {
-        customer = data.customer;
-        cartWrapper.style.display = 'block';
-        showPage(pageHome);
-      } else {
-        alert('Ошибка входа. Попробуйте снова.');
-      }
-    } catch {
-      // Оффлайн-режим: работаем без сервера
-      customer = { name, branch_id, branch_name: loginBranch.options[loginBranch.selectedIndex].text };
-      cartWrapper.style.display = 'block';
-      showPage(pageHome);
-    } finally {
-      btn.textContent = 'Войти';
-      btn.disabled = false;
-    }
+function text(key) {
+  return translations[language][key] || translations.ru[key] || key;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function itemName(item) {
+  return item.name[language] || item.name.ru;
+}
+
+function categoryName(category) {
+  return category.name[language] || category.name.ru;
+}
+
+function money(amount) {
+  return `${new Intl.NumberFormat(languageLocale[language], { maximumFractionDigits: 0 }).format(amount)} ₸`;
+}
+
+function cartEntries() {
+  return Object.entries(cart)
+    .map(([id, quantity]) => ({ item: itemById.get(id), quantity }))
+    .filter((entry) => entry.item);
+}
+
+function cartQuantity() {
+  return cartEntries().reduce((sum, entry) => sum + entry.quantity, 0);
+}
+
+function cartTotal() {
+  return cartEntries().reduce((sum, entry) => sum + entry.item.price * entry.quantity, 0);
+}
+
+function updateChrome(routeName) {
+  document.documentElement.lang = language;
+  document.title = text("pageTitle");
+  document.querySelector('meta[name="description"]').content = text("metaDescription");
+  document.getElementById("brand-link").setAttribute("aria-label", text("brandHome"));
+  document.getElementById("brand-caption").textContent = text("heroSubtitle");
+  document.getElementById("language-switch").setAttribute("aria-label", text("languageGroup"));
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    const active = button.dataset.language === language;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
   });
-
-  /* ══════════════════════════════════════════════════════════
-     КАТЕГОРИИ
-  ══════════════════════════════════════════════════════════ */
-  function openCategory(key) {
-    const data = MENU_DATA[key];
-    if (!data) return;
-    currentCategory = key;
-    const subKeys = Object.keys(data.subcategories);
-    currentSubcategory = subKeys[0];
-
-    // Выделить активную категорию в top-bar
-    document.querySelectorAll('.top-cat').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.category === key);
-    });
-
-    renderSubTabs(data, subKeys);
-    renderItems(data.subcategories[currentSubcategory]);
-    showPage(pageMenu);
-  }
-
-  // Главная → меню
-  document.querySelectorAll('.category-card').forEach(btn => {
-    btn.addEventListener('click', () => openCategory(btn.dataset.category));
-  });
-
-  // Top-bar на странице меню
-  document.querySelectorAll('.top-cat').forEach(btn => {
-    btn.addEventListener('click', () => openCategory(btn.dataset.category));
-  });
-
-  // Назад в главную
-  backBtn.addEventListener('click', () => showPage(pageHome));
-
-  /* ══════════════════════════════════════════════════════════
-     ПОДКАТЕГОРИИ
-  ══════════════════════════════════════════════════════════ */
-  function renderSubTabs(data, subKeys) {
-    subTabs.innerHTML = '';
-    subKeys.forEach(sk => {
-      const btn = document.createElement('button');
-      btn.className = 'sub-tab' + (sk === currentSubcategory ? ' active' : '');
-      btn.textContent = data.subcategories[sk].label;
-      btn.addEventListener('click', () => {
-        currentSubcategory = sk;
-        document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderItems(data.subcategories[sk]);
-      });
-      subTabs.appendChild(btn);
-    });
-  }
-
-  /* ══════════════════════════════════════════════════════════
-     КАРТОЧКИ МЕНЮ
-  ══════════════════════════════════════════════════════════ */
-  function renderItems(sub) {
-    menuGrid.innerHTML = '';
-    const emoji = PLACEHOLDER_EMOJI[currentCategory] || '🍽';
-
-    sub.items.forEach((item, i) => {
-      const id     = itemId(item);
-      const inCart = cart.some(c => c.id === id);
-      const qty    = inCart ? cart.find(c => c.id === id).qty : 0;
-
-      const card = document.createElement('div');
-      card.className = 'menu-card' + (inCart ? ' in-cart' : '');
-      card.style.animationDelay = `${Math.min(i * 0.04, 0.5)}s`;
-      card.dataset.id = id;
-
-      const priceDisplay = item.priceNote
-        ? `${item.priceNote} тг`
-        : `${formatPrice(item.price)} тг`;
-
-      card.innerHTML = `
-        <div class="menu-card__img-wrap" data-emoji="${emoji}">
-          <img class="menu-card__img" src="${item.img}" alt="${item.name}"
-               onerror="this.style.display='none';" loading="lazy">
-        </div>
-        <div class="menu-card__body">
-          <h4 class="menu-card__name">${item.name}</h4>
-          ${item.desc ? `<p class="menu-card__desc">${item.desc}</p>` : ''}
-          <div class="menu-card__bottom">
-            <p class="menu-card__price">${priceDisplay}</p>
-            <button class="menu-card__add-btn" data-id="${id}"
-                    aria-label="Добавить ${item.name}">
-              ${inCart ? `✓ ${qty}` : '+ Добавить'}
-            </button>
-          </div>
-        </div>
-      `;
-
-      // Клик по кнопке «Добавить»
-      card.querySelector('.menu-card__add-btn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        addToCart(item, card, e.currentTarget);
-      });
-
-      // Клик по самой карточке тоже добавляет
-      card.addEventListener('click', () => addToCart(item, card, card.querySelector('.menu-card__add-btn')));
-
-      menuGrid.appendChild(card);
-    });
-  }
-
-  /* ══════════════════════════════════════════════════════════
-     КОРЗИНА
-  ══════════════════════════════════════════════════════════ */
-  function addToCart(item, cardEl, btnEl) {
-    const id  = itemId(item);
-    const idx = cart.findIndex(c => c.id === id);
-
-    if (idx === -1) {
-      cart.push({ id, name: item.name, price: item.price, qty: 1 });
+  document.querySelectorAll("[data-nav]").forEach((link) => {
+    if (link.dataset.nav === routeName || (routeName === "checkout" || routeName === "payment") && link.dataset.nav === "menu") {
+      link.setAttribute("aria-current", "page");
     } else {
-      cart[idx].qty++;
+      link.removeAttribute("aria-current");
     }
+  });
+  document.querySelector(".main-nav").setAttribute("aria-label", text("mainNavigation"));
+  document.querySelector('[data-nav="home"]').textContent = text("navHome");
+  document.querySelector('[data-nav="menu"]').textContent = text("navMenu");
+  document.getElementById("cart-toggle").setAttribute("aria-label", `${text("cart")}: ${cartQuantity()}`);
+  document.getElementById("cart-count").textContent = cartQuantity();
+  cartDrawer.setAttribute("aria-label", text("cart"));
+  document.querySelectorAll("[data-map-link]").forEach((link) => link.setAttribute("aria-label", text("mapLabel")));
+}
 
-    cardEl.classList.add('in-cart');
-    if (btnEl) {
-      const qty = cart.find(c => c.id === id).qty;
-      btnEl.textContent = `✓ ${qty}`;
-    }
+function currentRoute() {
+  const [name, category] = window.location.hash.slice(1).split("/");
+  if (["home", "menu", "checkout", "payment"].includes(name)) return { name, category };
+  return { name: "home", category: "showcase" };
+}
 
-    // Пульс карточки
-    cardEl.classList.remove('pulse');
-    void cardEl.offsetWidth; // reflow
-    cardEl.classList.add('pulse');
-    cardEl.addEventListener('animationend', () => cardEl.classList.remove('pulse'), { once: true });
+function imageMarkup(item, className, loading = "lazy") {
+  const name = escapeHtml(itemName(item));
+  return `<img class="${className}" src="${escapeHtml(item.image)}" alt="${name}" loading="${loading}" decoding="async">`;
+}
 
-    // Летящая анимация к иконке корзины
-    flyAnimation(cardEl);
-
-    updateCartUI();
-  }
-
-  /* Летящий "+1" от карточки к корзине */
-  function flyAnimation(fromEl) {
-    const fromRect  = fromEl.getBoundingClientRect();
-    const toRect    = cartToggle.getBoundingClientRect();
-
-    const startX = fromRect.left + fromRect.width  / 2 - 18;
-    const startY = fromRect.top  + fromRect.height / 2 - 18;
-    const endX   = toRect.left   + toRect.width    / 2 - 18;
-    const endY   = toRect.top    + toRect.height   / 2 - 18;
-
-    cartFly.style.cssText = `
-      left:${startX}px; top:${startY}px;
-      opacity:1; transform:scale(1);
-      transition:none;
-    `;
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        cartFly.style.cssText = `
-          left:${endX}px; top:${endY}px;
-          opacity:0; transform:scale(0.3);
-          transition: left 0.55s cubic-bezier(0.4,0,0.2,1),
-                      top  0.55s cubic-bezier(0.4,0,0.2,1),
-                      opacity 0.55s ease,
-                      transform 0.55s ease;
-        `;
-        // Бейдж-анимация
-        setTimeout(() => {
-          cartBadge.classList.remove('bounce');
-          void cartBadge.offsetWidth;
-          cartBadge.classList.add('bounce');
-          cartBadge.addEventListener('animationend',
-            () => cartBadge.classList.remove('bounce'), { once: true });
-        }, 450);
-      });
-    });
-  }
-
-  function changeQty(id, delta) {
-    const idx = cart.findIndex(c => c.id === id);
-    if (idx === -1) return;
-    cart[idx].qty += delta;
-    if (cart[idx].qty <= 0) {
-      cart.splice(idx, 1);
-      refreshMenuCardStates();
-    }
-    updateCartUI();
-  }
-
-  function refreshMenuCardStates() {
-    document.querySelectorAll('.menu-card').forEach(card => {
-      const id     = card.dataset.id;
-      const entry  = cart.find(c => c.id === id);
-      const inCart = !!entry;
-      card.classList.toggle('in-cart', inCart);
-      const btn = card.querySelector('.menu-card__add-btn');
-      if (btn) btn.textContent = inCart ? `✓ ${entry.qty}` : '+ Добавить';
-    });
-  }
-
-  function updateCartUI() {
-    const count = cart.reduce((s, c) => s + c.qty, 0);
-    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-
-    cartBadge.textContent = count;
-    cartBadge.classList.toggle('visible', count > 0);
-
-    if (cart.length === 0) {
-      cartItems.innerHTML = '<p class="cart-empty">Корзина пуста</p>';
-      cartFooter.style.display = 'none';
-    } else {
-      cartFooter.style.display = 'block';
-      cartTotal.textContent = formatPrice(total) + ' тг';
-
-      cartItems.innerHTML = cart.map(c => `
-        <div class="cart-item">
-          <div class="cart-item__info">
-            <div class="cart-item__name">${c.name}</div>
-            <div class="cart-item__price">${formatPrice(c.price)} тг × ${c.qty}</div>
-          </div>
-          <div class="cart-item__qty">
-            <button class="cart-qty-btn" data-id="${c.id}" data-delta="-1">−</button>
-            <span>${c.qty}</span>
-            <button class="cart-qty-btn" data-id="${c.id}" data-delta="1">+</button>
-          </div>
+function galleryCard(item) {
+  return `
+    <article class="gallery-card" data-gallery-card>
+      ${imageMarkup(item, "gallery-photo")}
+      <div class="gallery-overlay">
+        <div>
+          <span class="gallery-product-name">${escapeHtml(itemName(item))}</span>
+          <span class="gallery-price">${money(item.price)}</span>
         </div>
-      `).join('');
-
-      cartItems.querySelectorAll('.cart-qty-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          changeQty(btn.dataset.id, parseInt(btn.dataset.delta));
-        });
-      });
-    }
-  }
-
-  /* Корзина открыть/закрыть */
-  cartToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    cartPanel.classList.toggle('open');
-  });
-  cartClose.addEventListener('click', () => cartPanel.classList.remove('open'));
-  document.addEventListener('click', (e) => {
-    if (!cartPanel.contains(e.target) && !cartToggle.contains(e.target)) {
-      cartPanel.classList.remove('open');
-    }
-  });
-
-  cartClear.addEventListener('click', () => {
-    cart = [];
-    updateCartUI();
-    refreshMenuCardStates();
-  });
-
-  /* ══════════════════════════════════════════════════════════
-     КНОПКА «ОТПРАВИТЬ ЗАКАЗ» → страница оформления
-  ══════════════════════════════════════════════════════════ */
-  cartSend.addEventListener('click', () => {
-    if (cart.length === 0) return;
-    cartPanel.classList.remove('open');
-    openOrderPage();
-  });
-
-  function openOrderPage() {
-    // Имя клиента
-    orderCustomerName.textContent = customer
-      ? `${customer.name} · ${customer.branch_name || ''}`
-      : '';
-
-    // Список позиций
-    orderItemsList.innerHTML = cart.map(c => `
-      <div class="order-item">
-        <div class="order-item__left">
-          <div class="order-item__name">${c.name}</div>
-          <div class="order-item__meta">${formatPrice(c.price)} тг × ${c.qty}</div>
-        </div>
-        <div class="order-item__price">${formatPrice(c.price * c.qty)} тг</div>
+        <button class="icon-add" type="button" data-add="${item.id}" aria-label="${text("addToCart")}: ${escapeHtml(itemName(item))}">+</button>
       </div>
-    `).join('');
+    </article>`;
+}
 
-    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-    orderTotalEl.textContent = formatPrice(total) + ' тг';
+function renderGallery() {
+  const featured = window.menuItems.filter((item) => item.featured);
+  const rows = [featured, featured.slice(2).concat(featured.slice(0, 2)), featured.slice(4).concat(featured.slice(0, 4))];
 
-    // Сбросить выбор типа
-    selectedOrderType = null;
-    orderSubmit.disabled = true;
-    orderCafeSub.style.display = 'none';
-    document.querySelectorAll('.order-type-btn').forEach(b => b.classList.remove('selected'));
-    document.querySelectorAll('[data-subtype]').forEach(b => b.classList.remove('selected'));
+  return rows.map((items) => `
+    <div class="gallery-row">
+      <div class="gallery-track">
+        ${items.map(galleryCard).join("")}
+        <div class="gallery-track-copy" aria-hidden="true" inert>${items.map(galleryCard).join("")}</div>
+      </div>
+    </div>`).join("");
+}
 
-    showPage(pageOrder);
-  }
+function renderHome() {
+  return `
+    <section class="page-shell home-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">${text("heroEyebrow")}</span>
+        <h1 class="hero-title">Pampushka<span>${text("heroSubtitle")}</span></h1>
+        <p class="hero-description">${text("heroDescription")}</p>
+        <div class="button-row">
+          <a class="button button-primary" href="#menu">${text("seeMenu")} <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="https://2gis.kz/astana/search/Pampushka" data-map-link>${text("findOnMap")} <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="hero-badge">${text("halal")}</span>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">
+        <span>Pampushka<small>${text("sinceAlways")}</small></span>
+      </div>
+    </section>
 
-  /* ══════════════════════════════════════════════════════════
-     ОФОРМЛЕНИЕ ЗАКАЗА — выбор типа
-  ══════════════════════════════════════════════════════════ */
-  orderBack.addEventListener('click', () => showPage(pageMenu));
+    <section class="page-shell marquee-section" aria-label="${text("galleryTitle")}">
+      <div class="marquee-heading">
+        <div>
+          <span class="eyebrow">${text("featuredLabel")}</span>
+          <h2>${text("galleryTitle")}</h2>
+        </div>
+        <p>${text("galleryHint")}</p>
+      </div>
+      <div class="gallery">${renderGallery()}</div>
+    </section>
 
-  document.querySelectorAll('[data-type]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
+    <div class="page-shell home-actions">
+      <a class="button button-primary" href="#menu">${text("seeMenu")} <span aria-hidden="true">→</span></a>
+      <a class="button button-secondary" href="https://2gis.kz/astana/search/Pampushka" data-map-link>${text("findOnMap")} <span aria-hidden="true">↗</span></a>
+    </div>
 
-      if (btn.dataset.type === 'in_cafe') {
-        orderCafeSub.style.display = 'block';
-        selectedOrderType = null;           // ждём уточнения
-        orderSubmit.disabled = true;
-        // Сбросить sub-выбор
-        document.querySelectorAll('[data-subtype]').forEach(b => b.classList.remove('selected'));
-      } else {
-        orderCafeSub.style.display = 'none';
-        selectedOrderType = btn.dataset.type; // 'delivery'
-        orderSubmit.disabled = false;
-      }
-    });
-  });
+    ${renderContactCard()}
+    ${renderFooter()}`;
+}
 
-  document.querySelectorAll('[data-subtype]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-subtype]').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedOrderType = btn.dataset.subtype; // 'dine_in' | 'takeaway'
-      orderSubmit.disabled = false;
-    });
-  });
+function renderContactCard() {
+  return `
+    <section class="page-shell info-card" aria-labelledby="info-title">
+      <div>
+        <h2 id="info-title">${text("infoTitle")}</h2>
+        <ul class="info-list">
+          <li><span class="info-icon" aria-hidden="true">🌾</span><span>${text("natural")}</span></li>
+          <li><span class="info-icon" aria-hidden="true">🥟</span><span>${text("homeTaste")}</span></li>
+          <li><span class="info-icon" aria-hidden="true">⏰</span><span>${text("hours")}</span></li>
+          <li><span class="info-icon" aria-hidden="true">🚙</span><span>${text("dailyDelivery")}</span></li>
+        </ul>
+      </div>
+      <div class="info-contacts">
+        <p>${text("orderPhone")}</p>
+        <a class="phone-link" href="tel:+77753508216">+7 (775) 350 82 16</a>
+        <p>${text("callCenter")}: <a href="tel:+77086644917">+7 (708) 664 49 17</a></p>
+        <div class="social-links">
+          <a href="https://instagram.com/pampushka_v_astane" target="_blank" rel="noopener noreferrer">@pampushka_v_astane</a>
+          <a href="https://wa.me/77753508216" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </section>`;
+}
 
-  /* ══════════════════════════════════════════════════════════
-     КНОПКА «ЗАКАЗАТЬ»
-  ══════════════════════════════════════════════════════════ */
-  orderSubmit.addEventListener('click', async () => {
-    if (!selectedOrderType || cart.length === 0) return;
-    orderSubmit.disabled = true;
-    orderSubmit.textContent = 'Оформляем...';
+function renderFooter() {
+  return `<footer class="site-footer"><strong>Pampushka</strong> · ${text("footerTagline")} · Astana</footer>`;
+}
 
-    const payload = {
-      items:         cart.map(c => ({ name: c.name, price: c.price, qty: c.qty })),
-      order_type:    selectedOrderType,
-      customer_name: customer?.name || 'Гость',
-      branch_id:     customer?.branch_id || 1,
-    };
+function renderProductCard(item) {
+  const category = window.menuCategories.find((entry) => entry.id === item.category);
+  return `
+    <article class="product-card">
+      <div class="product-image-wrap">
+        ${imageMarkup(item, "product-photo")}
+        <span class="product-category-label">${escapeHtml(category ? categoryName(category) : "")}</span>
+      </div>
+      <div class="product-copy">
+        <h2>${escapeHtml(itemName(item))}</h2>
+        <div class="product-bottom">
+          <span class="product-price">${money(item.price)}</span>
+          <button class="product-add" type="button" data-add="${item.id}">${text("addToCart")}</button>
+        </div>
+      </div>
+    </article>`;
+}
 
-    let orderId = '—';
-    try {
-      const res  = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (data.ok) orderId = '#' + data.order_id;
-    } catch {
-      orderId = '—'; // оффлайн — показываем подтверждение без номера
+function renderMenu(selectedCategory = "showcase") {
+  const category = window.menuCategories.some((entry) => entry.id === selectedCategory) ? selectedCategory : "showcase";
+  const products = category === "showcase"
+    ? window.menuItems.filter((item) => item.featured)
+    : window.menuItems.filter((item) => item.category === category);
+
+  return `
+    <section class="page-shell">
+      <header class="page-heading">
+        <span class="eyebrow">${text("featuredLabel")}</span>
+        <h1>${text("menuTitle")}</h1>
+        <p>${text("menuLead")}</p>
+      </header>
+      <nav class="category-tabs" aria-label="${text("navMenu")}">
+        ${window.menuCategories.map((entry) => `
+          <a class="category-tab${entry.id === category ? " is-active" : ""}" href="#menu/${entry.id}"${entry.id === category ? ' aria-current="page"' : ""}>${escapeHtml(categoryName(entry))}</a>
+        `).join("")}
+      </nav>
+      <div class="product-grid">
+        ${products.length ? products.map(renderProductCard).join("") : `<p class="empty-state">${text("cartEmpty")}</p>`}
+      </div>
+    </section>
+    ${renderFooter()}`;
+}
+
+function renderQuantityControl(item, quantity, compact = false) {
+  return `
+    <div class="quantity-control${compact ? " is-compact" : ""}" aria-label="${text("quantity")}: ${quantity}">
+      <button type="button" data-quantity-action="decrease" data-id="${item.id}" aria-label="− ${escapeHtml(itemName(item))}">−</button>
+      <span>${quantity}</span>
+      <button type="button" data-quantity-action="increase" data-id="${item.id}" aria-label="+ ${escapeHtml(itemName(item))}">+</button>
+    </div>`;
+}
+
+function renderOrderLines() {
+  return cartEntries().map(({ item, quantity }) => `
+    <div class="order-line">
+      <div>
+        <div class="order-line-name">${escapeHtml(itemName(item))}</div>
+        <div class="order-line-detail">${money(item.price)} × ${quantity} ${text("itemsCount")}</div>
+        ${renderQuantityControl(item, quantity)}
+      </div>
+      <span class="order-line-price">${money(item.price * quantity)}</span>
+    </div>`).join("");
+}
+
+function renderOrderPanel(title = text("orderDetails")) {
+  return `
+    <section class="order-panel">
+      <h2>${title}</h2>
+      ${renderOrderLines()}
+      <div class="order-total"><span>${text("total")}</span><strong>${money(cartTotal())}</strong></div>
+    </section>`;
+}
+
+function renderEmptyOrder() {
+  return `
+    <section class="order-panel empty-state">
+      <p>${text("emptyOrder")}</p>
+      <a class="button button-primary" href="#menu">${text("browseMenu")}</a>
+    </section>`;
+}
+
+function branchName(branch) {
+  return branch.name[language] || branch.name.ru;
+}
+
+function renderOrderDetailsForm() {
+  const selectedBranchId = deliveryDetails.branchId || "";
+
+  return `
+    <form class="order-form" id="order-details-form">
+      <h2>${text("orderDetails")}</h2>
+      <div class="order-form-grid">
+        <label class="form-field">
+          <span>${text("customerName")}</span>
+          <input name="customerName" type="text" autocomplete="name" maxlength="160" placeholder="${text("namePlaceholder")}" value="${escapeHtml(deliveryDetails.customerName || "")}" required>
+        </label>
+        <label class="form-field">
+          <span>${text("customerPhone")}</span>
+          <input name="customerPhone" type="tel" autocomplete="tel" minlength="8" maxlength="40" placeholder="${text("phonePlaceholder")}" value="${escapeHtml(deliveryDetails.customerPhone || "")}" required>
+        </label>
+        <label class="form-field">
+          <span>${text("preferredTime")}</span>
+          <input name="preferredTime" type="time" value="${escapeHtml(deliveryDetails.preferredTime || "")}" required>
+        </label>
+        ${fulfillment === "delivery"
+          ? `<label class="form-field">
+              <span>${text("deliveryAddress")}</span>
+              <input name="deliveryAddress" type="text" autocomplete="street-address" maxlength="500" placeholder="${text("addressPlaceholder")}" value="${escapeHtml(deliveryDetails.deliveryAddress || "")}" required>
+            </label>`
+          : `<label class="form-field">
+              <span>${text("branch")}</span>
+              <select name="branchId" required>
+                <option value="">${text("branchPlaceholder")}</option>
+                ${branchOptions.map((branch) => `<option value="${escapeHtml(branch.id)}"${branch.id === selectedBranchId ? " selected" : ""}>${escapeHtml(branchName(branch))}</option>`).join("")}
+              </select>
+            </label>`}
+        <label class="form-field form-field-wide">
+          <span>${text("orderComment")}</span>
+          <textarea name="comment" rows="3" maxlength="1000" placeholder="${text("commentPlaceholder")}">${escapeHtml(deliveryDetails.comment || "")}</textarea>
+        </label>
+      </div>
+      <button class="button button-primary" type="submit">${text("continueToPayment")} <span aria-hidden="true">→</span></button>
+    </form>`;
+}
+
+function renderCustomerDetails() {
+  const branch = branchOptions.find((entry) => entry.id === deliveryDetails.branchId);
+  return `
+    <section class="customer-order-details">
+      <p><strong>${text("customerName")}:</strong> ${escapeHtml(deliveryDetails.customerName || "")}</p>
+      <p><strong>${text("customerPhone")}:</strong> ${escapeHtml(deliveryDetails.customerPhone || "")}</p>
+      <p><strong>${text("preferredTime")}:</strong> ${escapeHtml(deliveryDetails.preferredTime || "")}</p>
+      ${fulfillment === "delivery"
+        ? `<p><strong>${text("deliveryAddress")}:</strong> ${escapeHtml(deliveryDetails.deliveryAddress || "")}</p>`
+        : `<p><strong>${text("branch")}:</strong> ${escapeHtml(branch ? branchName(branch) : "")}</p>${branch?.address ? `<p>${escapeHtml(branch.address)}</p>` : ""}`}
+      ${deliveryDetails.comment ? `<p><strong>${text("orderComment")}:</strong> ${escapeHtml(deliveryDetails.comment)}</p>` : ""}
+    </section>`;
+}
+
+function updateDeliveryDetails(form) {
+  const formData = new FormData(form);
+  deliveryDetails = {
+    customerName: String(formData.get("customerName") || "").trim(),
+    customerPhone: String(formData.get("customerPhone") || "").trim(),
+    preferredTime: String(formData.get("preferredTime") || ""),
+    deliveryAddress: String(formData.get("deliveryAddress") || "").trim(),
+    branchId: String(formData.get("branchId") || ""),
+    comment: String(formData.get("comment") || "").trim()
+  };
+}
+
+async function loadServerMenu() {
+  if (window.location.protocol === "file:") return;
+
+  try {
+    const [menuResponse, branchesResponse] = await Promise.all([
+      fetch("/api/v1/menu"),
+      fetch("/api/v1/branches")
+    ]);
+    if (!menuResponse.ok) throw new Error(`Menu request failed: ${menuResponse.status}`);
+    if (!branchesResponse.ok) throw new Error(`Branches request failed: ${branchesResponse.status}`);
+    const menu = await menuResponse.json();
+    const branches = await branchesResponse.json();
+    if (!Array.isArray(menu.categories) || !Array.isArray(menu.items) || !Array.isArray(branches)) {
+      throw new Error("The API returned an invalid menu or branch list");
     }
 
-    // Показать страницу успеха
-    doneOrderId.textContent   = orderId;
-    doneOrderType.textContent = orderTypeLabel(selectedOrderType);
-    showPage(pageDone);
+    window.menuCategories = menu.categories;
+    window.menuItems = menu.items;
+    itemById = new Map(window.menuItems.map((item) => [item.id, item]));
+    branchOptions = branches;
+    cart = readCart();
+    writeStorage("pampushka-cart", cart);
+    render();
+  } catch (error) {
+    console.error("Unable to load the live menu from the Pampushka API.", error);
+    showToast(text("menuLoadError"));
+  }
+}
 
-    // Очистить корзину
-    cart = [];
-    updateCartUI();
-    refreshMenuCardStates();
-
-    orderSubmit.textContent = 'Заказать';
-    orderSubmit.disabled    = false;
-  });
-
-  function orderTypeLabel(type) {
-    return { delivery: '🚗 Доставка курьером', dine_in: '🍽 На месте в кафе', takeaway: '📦 С собой' }[type] || type;
+function renderCheckout() {
+  if (!cartQuantity()) {
+    return `
+      <section class="page-shell order-page">
+        <header class="order-heading"><span class="eyebrow">${text("checkoutTitle")}</span><h1>${text("checkoutTitle")}</h1></header>
+        ${renderEmptyOrder()}
+      </section>
+      ${renderFooter()}`;
   }
 
-  /* ══════════════════════════════════════════════════════════
-     СТРАНИЦА ПОДТВЕРЖДЕНИЯ
-  ══════════════════════════════════════════════════════════ */
-  doneBtn.addEventListener('click', () => showPage(pageHome));
+  return `
+    <section class="page-shell order-page">
+      <header class="order-heading">
+        <span class="eyebrow">${text("checkoutTitle")}</span>
+        <h1>${text("checkoutTitle")}</h1>
+        <p>${text("checkoutLead")}</p>
+      </header>
+      ${renderOrderPanel()}
+      <section aria-labelledby="fulfillment-heading">
+        <h2 class="fulfillment-heading" id="fulfillment-heading">${text("chooseFulfillment")}</h2>
+        <div class="fulfillment-grid">
+          <button class="fulfillment-option${fulfillment === "delivery" ? " is-selected" : ""}" type="button" data-fulfillment="delivery" aria-pressed="${fulfillment === "delivery"}">
+            <span class="fulfillment-icon" aria-hidden="true">🚙</span>
+            <span><strong>${text("delivery")}</strong><small>${text("deliveryHint")}</small></span>
+          </button>
+          <button class="fulfillment-option${fulfillment === "onsite" ? " is-selected" : ""}" type="button" data-fulfillment="onsite" aria-pressed="${fulfillment === "onsite"}">
+            <span class="fulfillment-icon" aria-hidden="true">🥐</span>
+            <span><strong>${text("onSite")}</strong><small>${text("onSiteHint")}</small></span>
+          </button>
+        </div>
+      </section>
+      ${fulfillment ? renderOrderDetailsForm() : ""}
+      <a class="back-link" href="#menu">← ${text("backToMenu")}</a>
+    </section>
+    ${renderFooter()}`;
+}
 
-  /* ══════════════════════════════════════════════════════════
-     HERO — скрыть сломанное изображение
-  ══════════════════════════════════════════════════════════ */
-  const heroImg = document.getElementById('heroImg');
-  if (heroImg) heroImg.addEventListener('error', () => { heroImg.style.display = 'none'; });
+function renderPayment() {
+  if (!cartQuantity()) {
+    return `
+      <section class="page-shell order-page">
+        <header class="order-heading"><span class="eyebrow">${text("paymentTitle")}</span><h1>${text("paymentTitle")}</h1></header>
+        ${renderEmptyOrder()}
+      </section>
+      ${renderFooter()}`;
+  }
 
-})();
+  const fulfillmentLabel = fulfillment === "delivery" ? text("delivery") : fulfillment === "onsite" ? text("onSite") : "";
+  const fulfillmentDetailsComplete = Boolean(
+    deliveryDetails.customerName
+      && deliveryDetails.customerPhone
+      && deliveryDetails.preferredTime
+      && (fulfillment === "delivery" ? deliveryDetails.deliveryAddress : deliveryDetails.branchId)
+  );
+  const needsFulfillment = !fulfillmentLabel || !fulfillmentDetailsComplete;
+
+  return `
+    <section class="page-shell order-page">
+      <header class="order-heading">
+        <span class="eyebrow">${text("onlinePayment")}</span>
+        <h1>${text("paymentTitle")}</h1>
+      </header>
+      <p class="order-type-note"><strong>${text("orderType")}:</strong> ${needsFulfillment ? text("detailsRequired") : fulfillmentLabel}</p>
+      ${!needsFulfillment ? renderCustomerDetails() : ""}
+      ${renderOrderPanel()}
+      ${needsFulfillment
+        ? `<a class="button button-primary" href="#checkout">${text("chooseFulfillmentAction")}</a>`
+        : `<section class="order-panel payment-panel">
+            <h2>${text("onlinePayment")}</h2>
+            <p class="order-type-note">${text("paymentInstructions")}</p>
+            <button class="button button-primary button-block" type="button" data-place-order>${text("placeOrder")}</button>
+            <div class="payment-anchor" id="payment-options"${paymentOptionsRevealed ? "" : " hidden"}>
+              <button class="payment-button payment-kaspi" type="button" data-pay="kaspi"><span class="payment-logo" aria-hidden="true">K</span>${text("payKaspi")}</button>
+              <button class="payment-button payment-jusan" type="button" data-pay="jusan"><span class="payment-logo" aria-hidden="true">J</span>${text("payJusan")}</button>
+            </div>
+            <p class="payment-note">${text("demoPayment")}</p>
+          </section>`}
+      <a class="back-link" href="#checkout">← ${text("checkoutTitle")}</a>
+    </section>
+    ${renderFooter()}`;
+}
+
+function render() {
+  const route = currentRoute();
+
+  if (route.name === "menu") app.innerHTML = renderMenu(route.category);
+  else if (route.name === "checkout") app.innerHTML = renderCheckout();
+  else if (route.name === "payment") app.innerHTML = renderPayment();
+  else app.innerHTML = renderHome();
+
+  updateChrome(route.name);
+  if (!cartDrawer.hidden) renderDrawer();
+  lastRenderedRouteName = route.name;
+
+  if (route.name === "payment" && paymentOptionsRevealed) {
+    requestAnimationFrame(() => document.getElementById("payment-options")?.scrollIntoView({ behavior: "smooth", block: "center" }));
+  }
+}
+
+function persistCart() {
+  writeStorage("pampushka-cart", cart);
+  updateChrome(currentRoute().name);
+  if (!cartDrawer.hidden) renderDrawer();
+}
+
+function showToast(message, success = false) {
+  window.clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.classList.toggle("is-success", success);
+  toast.classList.add("is-visible");
+  toastTimer = window.setTimeout(() => toast.classList.remove("is-visible", "is-success"), 3400);
+}
+
+function animateToCart(item, source) {
+  const image = source.closest(".gallery-card, .product-card")?.querySelector("img");
+  const cartButton = document.getElementById("cart-toggle");
+  if (!image || !cartButton || !image.getBoundingClientRect().width) return;
+
+  const start = image.getBoundingClientRect();
+  const end = cartButton.getBoundingClientRect();
+  const flyer = document.createElement("div");
+  flyer.className = "fly-to-cart";
+  flyer.style.backgroundImage = `url("${item.image}")`;
+  flyer.style.left = `${start.left + start.width / 2 - 26}px`;
+  flyer.style.top = `${start.top + start.height / 2 - 26}px`;
+  document.body.append(flyer);
+
+  requestAnimationFrame(() => {
+    flyer.style.transform = `translate(${end.left + end.width / 2 - start.left - start.width / 2}px, ${end.top + end.height / 2 - start.top - start.height / 2}px) scale(.24)`;
+    flyer.style.opacity = "0.25";
+  });
+  window.setTimeout(() => flyer.remove(), 700);
+}
+
+function addToCart(id, source) {
+  const item = itemById.get(id);
+  if (!item) {
+    console.error(`Unknown menu item: ${id}`);
+    return;
+  }
+
+  animateToCart(item, source);
+  cart[id] = (cart[id] || 0) + 1;
+  persistCart();
+  showToast(`${text("added")}: ${itemName(item)}`);
+}
+
+function changeQuantity(id, direction) {
+  if (!itemById.has(id)) {
+    console.error(`Unknown menu item: ${id}`);
+    return;
+  }
+
+  const next = (cart[id] || 0) + (direction === "increase" ? 1 : -1);
+  if (next > 0) cart[id] = next;
+  else delete cart[id];
+
+  persistCart();
+  if (["checkout", "payment"].includes(currentRoute().name)) render();
+}
+
+function renderDrawer() {
+  const entries = cartEntries();
+  cartDrawer.innerHTML = `
+    <div class="drawer-header">
+      <h2>${text("cart")}${cartQuantity() ? ` <span>(${cartQuantity()})</span>` : ""}</h2>
+      <button class="drawer-close" type="button" data-close-drawer aria-label="${text("closeCart")}">×</button>
+    </div>
+    ${entries.length ? `
+      <div class="drawer-items">
+        ${entries.map(({ item, quantity }) => `
+          <article class="drawer-item">
+            ${imageMarkup(item, "", "lazy")}
+            <div>
+              <h3>${escapeHtml(itemName(item))}</h3>
+              <p>${money(item.price * quantity)}</p>
+              ${renderQuantityControl(item, quantity, true)}
+            </div>
+          </article>`).join("")}
+      </div>
+      <div class="drawer-total"><span>${text("total")}</span><strong>${money(cartTotal())}</strong></div>
+      <a class="button button-primary button-block" href="#checkout" data-close-drawer>${text("next")} <span aria-hidden="true">→</span></a>
+      <button class="back-link" type="button" data-close-drawer>${text("continueShopping")}</button>
+    ` : `
+      <p class="drawer-empty">${text("cartEmpty")}</p>
+      <a class="button button-primary button-block" href="#menu" data-close-drawer>${text("browseMenu")}</a>
+    `}`;
+}
+
+function openDrawer() {
+  drawerReturnFocus = document.activeElement;
+  renderDrawer();
+  cartDrawer.hidden = false;
+  drawerBackdrop.hidden = false;
+  document.body.classList.add("is-drawer-open");
+  requestAnimationFrame(() => {
+    cartDrawer.classList.add("is-open");
+    drawerBackdrop.classList.add("is-open");
+    cartDrawer.querySelector(".drawer-close").focus();
+  });
+}
+
+function closeDrawer() {
+  cartDrawer.classList.remove("is-open");
+  drawerBackdrop.classList.remove("is-open");
+  document.body.classList.remove("is-drawer-open");
+  window.setTimeout(() => {
+    cartDrawer.hidden = true;
+    drawerBackdrop.hidden = true;
+    drawerReturnFocus?.focus();
+  }, 270);
+}
+
+function selectFulfillment(orderType) {
+  fulfillment = orderType;
+  writeStorage("pampushka-fulfillment", fulfillment);
+  paymentOptionsRevealed = false;
+  render();
+}
+
+async function submitOrderToStaffAPI(orderType, cartItems, paymentMethod) {
+  const payload = {
+    customer_name: deliveryDetails.customerName,
+    customer_phone: deliveryDetails.customerPhone,
+    order_type: orderType,
+    preferred_time: deliveryDetails.preferredTime,
+    delivery_address: orderType === "delivery" ? deliveryDetails.deliveryAddress : null,
+    branch_id: orderType === "onsite" ? deliveryDetails.branchId : null,
+    comment: deliveryDetails.comment || null,
+    payment_method: paymentMethod,
+    items: cartItems.map(({ item, quantity }) => ({
+      product_id: item.id,
+      quantity
+    }))
+  };
+  const response = await fetch("/api/v1/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const result = await response.json();
+  if (!response.ok) {
+    const detail = typeof result.detail === "string" ? result.detail : `Request failed (${response.status})`;
+    throw new Error(detail);
+  }
+  return result;
+}
+
+async function completeDemoPayment(method) {
+  // TODO: Интеграция платежного шлюза Kaspi / Jusan
+  if (!["kaspi", "jusan"].includes(method)) {
+    console.error(`Unknown payment method: ${method}`);
+    throw new Error(`Unknown payment method: ${method}`);
+  }
+
+  const order = await submitOrderToStaffAPI(fulfillment, cartEntries(), method);
+  cart = {};
+  fulfillment = "";
+  deliveryDetails = {};
+  paymentOptionsRevealed = false;
+  persistCart();
+  removeStorage("pampushka-fulfillment");
+  window.location.hash = "home";
+  showToast(`${text("success")} ${order.number}`, true);
+}
+
+function openMap(event) {
+  if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+
+  event.preventDefault();
+  const webUrl = event.currentTarget.href;
+  const appUrl = "dgis://2gis.kz/astana/search/Pampushka";
+  const fallbackTimer = window.setTimeout(() => {
+    if (!document.hidden && document.hasFocus()) window.location.href = webUrl;
+  }, 1100);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) window.clearTimeout(fallbackTimer);
+  }, { once: true });
+  window.addEventListener("pagehide", () => window.clearTimeout(fallbackTimer), { once: true });
+  window.location.href = appUrl;
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+
+  const languageButton = target.closest("[data-language]");
+  if (languageButton) {
+    language = languageButton.dataset.language;
+    writeStorage("pampushka-language", language);
+    render();
+    return;
+  }
+
+  if (target.closest("#cart-toggle")) {
+    openDrawer();
+    return;
+  }
+
+  if (target.closest("#drawer-backdrop") || target.closest("[data-close-drawer]")) {
+    closeDrawer();
+    return;
+  }
+
+  const addButton = target.closest("[data-add]");
+  if (addButton) {
+    addToCart(addButton.dataset.add, addButton);
+    return;
+  }
+
+  const quantityButton = target.closest("[data-quantity-action]");
+  if (quantityButton) {
+    changeQuantity(quantityButton.dataset.id, quantityButton.dataset.quantityAction);
+    return;
+  }
+
+  const fulfillmentButton = target.closest("[data-fulfillment]");
+  if (fulfillmentButton) {
+    selectFulfillment(fulfillmentButton.dataset.fulfillment);
+    return;
+  }
+
+  const paymentButton = target.closest("[data-pay]");
+  if (paymentButton) {
+    if (paymentButton.disabled) return;
+    paymentButton.disabled = true;
+    completeDemoPayment(paymentButton.dataset.pay)
+      .catch((error) => {
+        console.error("Unable to submit the order to the staff API.", error);
+        showToast(text("orderSubmitError"));
+      })
+      .finally(() => {
+        if (paymentButton.isConnected) paymentButton.disabled = false;
+      });
+    return;
+  }
+
+  if (target.closest("[data-place-order]")) {
+    if (!cartQuantity()) {
+      showToast(text("emptyOrder"));
+      return;
+    }
+    paymentOptionsRevealed = true;
+    render();
+    return;
+  }
+
+  const mapLink = target.closest("[data-map-link]");
+  if (mapLink) openMap(event);
+});
+
+document.addEventListener("input", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const form = target?.closest("#order-details-form");
+  if (form) updateDeliveryDetails(form);
+});
+
+document.addEventListener("change", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const form = target?.closest("#order-details-form");
+  if (form) updateDeliveryDetails(form);
+});
+
+document.addEventListener("submit", (event) => {
+  const form = event.target instanceof HTMLFormElement && event.target.id === "order-details-form"
+    ? event.target
+    : null;
+  if (!form) return;
+
+  event.preventDefault();
+  updateDeliveryDetails(form);
+  if (!fulfillment || !cartQuantity()) {
+    showToast(text("detailsRequired"));
+    return;
+  }
+  window.location.hash = "payment";
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !cartDrawer.hidden) closeDrawer();
+});
+
+document.addEventListener("pointerdown", (event) => {
+  const card = event.target instanceof Element ? event.target.closest("[data-gallery-card]") : null;
+  if (!card) return;
+  const gallery = card.closest(".gallery");
+  gallery.classList.add("is-engaged");
+  card.classList.add("is-touched");
+  window.clearTimeout(galleryTimer);
+  galleryTimer = window.setTimeout(() => {
+    gallery.classList.remove("is-engaged");
+    card.classList.remove("is-touched");
+  }, 1500);
+});
+
+window.addEventListener("hashchange", () => {
+  const route = currentRoute();
+  const routeChanged = route.name !== lastRenderedRouteName;
+  render();
+  if (routeChanged) window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+if (!window.location.hash) window.history.replaceState(null, "", "#home");
+render();
+loadServerMenu();
