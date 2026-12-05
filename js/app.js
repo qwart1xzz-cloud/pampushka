@@ -31,6 +31,19 @@ const translations = {
     footerTagline: "Домашняя выпечка",
     menuTitle: "Меню, приготовленное с душой",
     menuLead: "Свежая выпечка и домашние любимцы — выбирайте, а мы приготовим.",
+    menuSearch: "Быстрый поиск",
+    searchPlaceholder: "Найти блюдо или выпечку",
+    allSubcategories: "Все",
+    noSearchResults: "Ничего не найдено. Попробуйте изменить запрос.",
+    resultsCount: "Позиций",
+    productSize: "Размер / вес",
+    showComposition: "Состав",
+    wholesaleDiscount: "Көтерме сатып алушыларға жеңілдіктер бар / Для оптовых покупателей действуют скидки",
+    unitPiece: "шт.",
+    unitKg: "кг",
+    unitPack: "уп.",
+    unitSet: "сет",
+    unitJar: "банка",
     addToCart: "Добавить в корзину",
     featuredLabel: "Любимое",
     checkoutTitle: "Оформление заказа",
@@ -110,6 +123,19 @@ const translations = {
     footerTagline: "Үйде пісірілген",
     menuTitle: "Ықыласпен дайындалған мәзір",
     menuLead: "Күн сайынғы жаңа піскен өнімдер мен сүйікті дәмдеріңізді таңдаңыз.",
+    menuSearch: "Жылдам іздеу",
+    searchPlaceholder: "Тағамды немесе нан өнімін табу",
+    allSubcategories: "Барлығы",
+    noSearchResults: "Ештеңе табылмады. Іздеу сұрауын өзгертіп көріңіз.",
+    resultsCount: "Өнім саны",
+    productSize: "Өлшемі / салмағы",
+    showComposition: "Құрамы",
+    wholesaleDiscount: "Көтерме сатып алушыларға жеңілдіктер бар",
+    unitPiece: "дана",
+    unitKg: "кг",
+    unitPack: "қапт.",
+    unitSet: "жиынтық",
+    unitJar: "банка",
     addToCart: "Себетке қосу",
     featuredLabel: "Таңдаулы",
     checkoutTitle: "Тапсырысты рәсімдеу",
@@ -189,6 +215,19 @@ const translations = {
     footerTagline: "Homemade bakery",
     menuTitle: "A menu made with heart",
     menuLead: "Freshly baked treats and homestyle favorites — choose yours.",
+    menuSearch: "Quick search",
+    searchPlaceholder: "Find a dish or baked treat",
+    allSubcategories: "All",
+    noSearchResults: "No items found. Try a different search.",
+    resultsCount: "Items",
+    productSize: "Size / weight",
+    showComposition: "What's inside",
+    wholesaleDiscount: "Wholesale discounts are available",
+    unitPiece: "pc",
+    unitKg: "kg",
+    unitPack: "pack",
+    unitSet: "set",
+    unitJar: "jar",
     addToCart: "Add to cart",
     featuredLabel: "Favorite",
     checkoutTitle: "Checkout",
@@ -264,6 +303,7 @@ let galleryTimer;
 let toastTimer;
 let drawerReturnFocus;
 let lastRenderedRouteName;
+let menuSearchQuery = "";
 
 function readStorage(key, fallback) {
   try {
@@ -328,6 +368,26 @@ function money(amount) {
   return `${new Intl.NumberFormat(languageLocale[language], { maximumFractionDigits: 0 }).format(amount)} ₸`;
 }
 
+function unitLabel(item) {
+  const keys = {
+    piece: "unitPiece",
+    kg: "unitKg",
+    pack: "unitPack",
+    set: "unitSet",
+    jar: "unitJar"
+  };
+  return text(keys[item.unit] || "unitPiece");
+}
+
+function priceWithUnit(item) {
+  const size = item.unit === "jar" && item.size ? ` (${item.size})` : "";
+  return `${money(item.price)}/${unitLabel(item)}${size}`;
+}
+
+function quantityWithUnit(item, quantity) {
+  return `${quantity} ${unitLabel(item)}${item.size && item.unit !== "jar" ? ` · ${item.size}` : ""}`;
+}
+
 function cartEntries() {
   return Object.entries(cart)
     .map(([id, quantity]) => ({ item: itemById.get(id), quantity }))
@@ -371,9 +431,9 @@ function updateChrome(routeName) {
 }
 
 function currentRoute() {
-  const [name, category] = window.location.hash.slice(1).split("/");
-  if (["home", "menu", "checkout", "payment"].includes(name)) return { name, category };
-  return { name: "home", category: "showcase" };
+  const [name, category, subcategory] = window.location.hash.slice(1).split("/");
+  if (["home", "menu", "checkout", "payment"].includes(name)) return { name, category, subcategory };
+  return { name: "home", category: "showcase", subcategory: "all" };
 }
 
 function imageMarkup(item, className, loading = "lazy") {
@@ -388,7 +448,7 @@ function galleryCard(item) {
       <div class="gallery-overlay">
         <div>
           <span class="gallery-product-name">${escapeHtml(itemName(item))}</span>
-          <span class="gallery-price">${money(item.price)}</span>
+          <span class="gallery-price">${priceWithUnit(item)}</span>
         </div>
         <button class="icon-add" type="button" data-add="${item.id}" aria-label="${text("addToCart")}: ${escapeHtml(itemName(item))}">+</button>
       </div>
@@ -476,27 +536,70 @@ function renderFooter() {
 
 function renderProductCard(item) {
   const category = window.menuCategories.find((entry) => entry.id === item.category);
+  const subcategory = category?.subcategories?.find((entry) => entry.id === item.subcategory);
   return `
     <article class="product-card">
       <div class="product-image-wrap">
         ${imageMarkup(item, "product-photo")}
-        <span class="product-category-label">${escapeHtml(category ? categoryName(category) : "")}</span>
+        <span class="product-category-label">${escapeHtml(subcategory ? categoryName(subcategory) : category ? categoryName(category) : "")}</span>
       </div>
       <div class="product-copy">
         <h2>${escapeHtml(itemName(item))}</h2>
+        ${item.size ? `<p class="product-size"><span>${text("productSize")}:</span> ${escapeHtml(item.size)}</p>` : ""}
+        ${item.description ? item.category === "showcase"
+          ? `<details class="product-description"><summary>${text("showComposition")}</summary><p>${escapeHtml(item.description)}</p></details>`
+          : `<p class="product-description">${escapeHtml(item.description)}</p>` : ""}
         <div class="product-bottom">
-          <span class="product-price">${money(item.price)}</span>
+          <span class="product-price">${priceWithUnit(item)}</span>
           <button class="product-add" type="button" data-add="${item.id}">${text("addToCart")}</button>
         </div>
       </div>
     </article>`;
 }
 
-function renderMenu(selectedCategory = "showcase") {
-  const category = window.menuCategories.some((entry) => entry.id === selectedCategory) ? selectedCategory : "showcase";
-  const products = category === "showcase"
-    ? window.menuItems.filter((item) => item.featured)
-    : window.menuItems.filter((item) => item.category === category);
+function menuProducts(categoryId, subcategoryId = "all") {
+  let products;
+  if (categoryId === "showcase") {
+    if (subcategoryId === "hits") {
+      products = window.menuItems.filter((item) => item.featured && item.category !== "showcase");
+    } else if (subcategoryId === "sets" || subcategoryId === "baskets") {
+      products = window.menuItems.filter((item) => item.category === "showcase" && item.subcategory === subcategoryId);
+    } else {
+      products = [
+        ...window.menuItems.filter((item) => item.featured && item.category !== "showcase"),
+        ...window.menuItems.filter((item) => item.category === "showcase")
+      ];
+    }
+  } else {
+    products = window.menuItems.filter((item) =>
+      item.category === categoryId && (subcategoryId === "all" || item.subcategory === subcategoryId)
+    );
+  }
+
+  const query = menuSearchQuery.trim().toLocaleLowerCase(languageLocale[language]);
+  if (!query) return products;
+  return products.filter((item) => {
+    const category = window.menuCategories.find((entry) => entry.id === item.category);
+    const subcategory = category?.subcategories?.find((entry) => entry.id === item.subcategory);
+    const searchable = [
+      item.name_ru, item.name_kz, item.name_en, item.description, item.size,
+      ...Object.values(item.name || {}),
+      ...Object.values(subcategory?.name || {}),
+      ...Object.values(category?.name || {})
+    ].filter(Boolean).join(" ").toLocaleLowerCase(languageLocale[language]);
+    return searchable.includes(query);
+  });
+}
+
+function renderMenu(selectedCategory = "showcase", selectedSubcategory = "all") {
+  const category = window.menuCategories.find((entry) => entry.id === selectedCategory) || window.menuCategories[0];
+  const categoryId = category?.id || "showcase";
+  const availableSubcategories = category?.subcategories || [];
+  const activeSubcategory = ["all", ...availableSubcategories.map((entry) => entry.id)].includes(selectedSubcategory)
+    ? selectedSubcategory
+    : "all";
+  const products = menuProducts(categoryId, activeSubcategory);
+  const subcategoryName = (subcategory) => subcategory.name[language] || subcategory.name.ru;
 
   return `
     <section class="page-shell">
@@ -507,14 +610,37 @@ function renderMenu(selectedCategory = "showcase") {
       </header>
       <nav class="category-tabs" aria-label="${text("navMenu")}">
         ${window.menuCategories.map((entry) => `
-          <a class="category-tab${entry.id === category ? " is-active" : ""}" href="#menu/${entry.id}"${entry.id === category ? ' aria-current="page"' : ""}>${escapeHtml(categoryName(entry))}</a>
+          <a class="category-tab${entry.id === categoryId ? " is-active" : ""}" href="#menu/${entry.id}/all"${entry.id === categoryId ? ' aria-current="page"' : ""}>${escapeHtml(categoryName(entry))}</a>
         `).join("")}
       </nav>
-      <div class="product-grid">
-        ${products.length ? products.map(renderProductCard).join("") : `<p class="empty-state">${text("cartEmpty")}</p>`}
+      <nav class="subcategory-tabs" aria-label="${categoryName(category)}">
+        <a class="subcategory-chip${activeSubcategory === "all" ? " is-active" : ""}" href="#menu/${categoryId}/all">${text("allSubcategories")}</a>
+        ${availableSubcategories.map((entry) => `
+          <a class="subcategory-chip${entry.id === activeSubcategory ? " is-active" : ""}" href="#menu/${categoryId}/${entry.id}">${escapeHtml(subcategoryName(entry))}</a>
+        `).join("")}
+      </nav>
+      <label class="menu-search">
+        <span>${text("menuSearch")}</span>
+        <input id="menu-search-input" type="search" value="${escapeHtml(menuSearchQuery)}" placeholder="${text("searchPlaceholder")}" autocomplete="off">
+      </label>
+      <p class="menu-results-count" id="menu-results-count">${text("resultsCount")}: ${products.length}</p>
+      <div class="product-grid" id="menu-results">
+        ${products.length ? products.map(renderProductCard).join("") : `<p class="empty-state">${menuSearchQuery ? text("noSearchResults") : text("cartEmpty")}</p>`}
       </div>
+      ${categoryId === "preserves" ? `<aside class="wholesale-note">${text("wholesaleDiscount")}</aside>` : ""}
     </section>
     ${renderFooter()}`;
+}
+
+function updateMenuResults() {
+  const route = currentRoute();
+  const results = document.getElementById("menu-results");
+  if (route.name !== "menu" || !results) return;
+  const products = menuProducts(route.category || "showcase", route.subcategory || "all");
+  results.innerHTML = products.length
+    ? products.map(renderProductCard).join("")
+    : `<p class="empty-state">${text("noSearchResults")}</p>`;
+  document.getElementById("menu-results-count").textContent = `${text("resultsCount")}: ${products.length}`;
 }
 
 function renderQuantityControl(item, quantity, compact = false) {
@@ -531,7 +657,7 @@ function renderOrderLines() {
     <div class="order-line">
       <div>
         <div class="order-line-name">${escapeHtml(itemName(item))}</div>
-        <div class="order-line-detail">${money(item.price)} × ${quantity} ${text("itemsCount")}</div>
+        <div class="order-line-detail">${priceWithUnit(item)} × ${quantityWithUnit(item, quantity)}</div>
         ${renderQuantityControl(item, quantity)}
       </div>
       <span class="order-line-price">${money(item.price * quantity)}</span>
@@ -739,7 +865,7 @@ function renderPayment() {
 function render() {
   const route = currentRoute();
 
-  if (route.name === "menu") app.innerHTML = renderMenu(route.category);
+  if (route.name === "menu") app.innerHTML = renderMenu(route.category, route.subcategory);
   else if (route.name === "checkout") app.innerHTML = renderCheckout();
   else if (route.name === "payment") app.innerHTML = renderPayment();
   else app.innerHTML = renderHome();
@@ -829,7 +955,8 @@ function renderDrawer() {
             ${imageMarkup(item, "", "lazy")}
             <div>
               <h3>${escapeHtml(itemName(item))}</h3>
-              <p>${money(item.price * quantity)}</p>
+              <p class="drawer-item-unit">${priceWithUnit(item)} × ${quantityWithUnit(item, quantity)}</p>
+              <p class="drawer-item-total">${money(item.price * quantity)}</p>
               ${renderQuantityControl(item, quantity, true)}
             </div>
           </article>`).join("")}
@@ -1008,6 +1135,11 @@ document.addEventListener("click", (event) => {
 
 document.addEventListener("input", (event) => {
   const target = event.target instanceof Element ? event.target : null;
+  if (target?.id === "menu-search-input") {
+    menuSearchQuery = target.value;
+    updateMenuResults();
+    return;
+  }
   const form = target?.closest("#order-details-form");
   if (form) updateDeliveryDetails(form);
 });

@@ -81,6 +81,10 @@ function currency(amount) {
   return `${new Intl.NumberFormat("ru-KZ", { maximumFractionDigits: 0 }).format(amount)} ₸`;
 }
 
+function orderUnit(unit) {
+  return ({ piece: "шт.", kg: "кг", pack: "уп.", set: "сет", jar: "банка" })[unit] || unit;
+}
+
 function dateTime(value) {
   return new Intl.DateTimeFormat("ru-KZ", {
     day: "2-digit",
@@ -179,7 +183,7 @@ function renderOrderItems(order) {
   return `
     <ul class="staff-order-items">
       ${order.items.map((item) => `
-        <li><span>${escapeHtml(item.name)} × ${item.quantity}</span><strong>${currency(item.total)}</strong></li>
+        <li><span>${escapeHtml(item.name)} × ${item.quantity} ${escapeHtml(orderUnit(item.unit || "piece"))}</span><strong>${currency(item.total)}</strong></li>
       `).join("")}
     </ul>`;
 }

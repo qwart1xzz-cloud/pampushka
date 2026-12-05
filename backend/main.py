@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, inspect, or_, select, text
 from sqlalchemy.orm import Session, joinedload, selectinload
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -74,6 +74,7 @@ ORDER_VIEW_ROLES = {"owner", "admin", "manager", "cashier", "seller"}
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    ensure_catalog_columns()
     with SessionLocal.begin() as db:
         seed_database(
             db,
@@ -107,6 +108,26 @@ def require_same_origin(request: Request) -> None:
     expected = f"{request.url.scheme}://{request.headers.get('host', '')}"
     if origin.rstrip("/") != expected.rstrip("/"):
         raise HTTPException(status_code=403, detail="Cross-origin request rejected")
+
+
+def ensure_catalog_columns() -> None:
+    additions = {
+        "categories": {"subcategories": "JSON"},
+        "products": {
+            "subcategory": "VARCHAR(64) NOT NULL DEFAULT 'all'",
+            "description": "TEXT NOT NULL DEFAULT ''",
+            "unit": "VARCHAR(16) NOT NULL DEFAULT 'piece'",
+            "size": "VARCHAR(100)",
+        },
+        "order_items": {"unit": "VARCHAR(16) NOT NULL DEFAULT 'piece'"},
+    }
+    inspector = inspect(engine)
+    with engine.begin() as connection:
+        for table, columns in additions.items():
+            present = {column["name"] for column in inspector.get_columns(table)}
+            for name, definition in columns.items():
+                if name not in present:
+                    connection.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {definition}"))
 
 
 def require_staff_request(request: Request) -> None:
@@ -177,6 +198,7 @@ def serialize_order(order: Order) -> dict:
                 "product_id": item.product_id,
                 "name": item.product_name,
                 "unit_price": item.unit_price,
+                "unit": item.unit,
                 "quantity": item.quantity,
                 "total": item.unit_price * item.quantity,
             }
@@ -222,10 +244,17 @@ def get_menu(db: Session = Depends(get_db)):
             ProductOutput(
                 id=product.id,
                 category=product.category_id,
+                subcategory=product.subcategory,
                 featured=product.featured,
                 price=product.price,
+                unit=product.unit,
+                size=product.size,
+                description=product.description,
                 image=product.image,
                 name=product.name,
+                name_ru=product.name["ru"],
+                name_kz=product.name["kk"],
+                name_en=product.name["en"],
             ).model_dump()
             for product in products
         ],
@@ -293,6 +322,7 @@ def create_order(order_input: OrderCreate, request: Request, db: Session = Depen
                     product_id=product.id,
                     product_name=product.name["ru"],
                     unit_price=product.price,
+                    unit=product.unit,
                     quantity=line.quantity,
                 )
             )

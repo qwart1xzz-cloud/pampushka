@@ -17,6 +17,7 @@ class Category(Base):
     id: Mapped[str] = mapped_column(String(32), primary_key=True)
     name: Mapped[Dict[str, str]] = mapped_column(JSON, nullable=False)
     position: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    subcategories: Mapped[List[Dict[str, object]]] = mapped_column(JSON, nullable=True)
     products: Mapped[List["Product"]] = relationship(back_populates="category")
 
 
@@ -25,8 +26,12 @@ class Product(Base):
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
     category_id: Mapped[str] = mapped_column(ForeignKey("categories.id"), nullable=False)
+    subcategory: Mapped[str] = mapped_column(String(64), nullable=False, default="all")
     name: Mapped[Dict[str, str]] = mapped_column(JSON, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False, default="")
     price: Mapped[int] = mapped_column(Integer, nullable=False)
+    unit: Mapped[str] = mapped_column(String(16), nullable=False, default="piece")
+    size: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     image: Mapped[str] = mapped_column(Text, nullable=False)
     featured: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     is_available: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
@@ -89,6 +94,7 @@ class OrderItem(Base):
     product_id: Mapped[Optional[str]] = mapped_column(ForeignKey("products.id"), nullable=True)
     product_name: Mapped[str] = mapped_column(String(200), nullable=False)
     unit_price: Mapped[int] = mapped_column(Integer, nullable=False)
+    unit: Mapped[str] = mapped_column(String(16), nullable=False, default="piece")
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
     order: Mapped[Order] = relationship(back_populates="items")
 

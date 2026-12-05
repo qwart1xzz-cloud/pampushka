@@ -674,6 +674,67 @@ a {
   color: white;
 }
 
+.subcategory-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 7px;
+  margin: 11px -2px 15px;
+  padding: 2px 2px 7px;
+  scrollbar-width: thin;
+}
+
+.subcategory-chip {
+  min-height: 31px;
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border: 1px solid #e8dfd4;
+  border-radius: 18px;
+  background: white;
+  color: #695e55;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.subcategory-chip:hover,
+.subcategory-chip.is-active {
+  border-color: #e4ad1b;
+  background: #fff3cc;
+  color: var(--red);
+}
+
+.menu-search {
+  display: grid;
+  gap: 6px;
+  max-width: 470px;
+  margin-block: 15px 7px;
+  color: #695e55;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.menu-search input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.menu-search input:focus {
+  border-color: var(--red);
+  outline: 2px solid rgb(168 28 28 / 12%);
+}
+
+.menu-results-count {
+  margin: 5px 0 -12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -731,6 +792,33 @@ a {
   line-height: 1.25;
 }
 
+.product-size,
+.product-description {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.product-size span {
+  color: #695e55;
+  font-weight: 700;
+}
+
+.product-description {
+  overflow-wrap: anywhere;
+}
+
+.product-description summary {
+  color: var(--red);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.product-description p {
+  margin: 5px 0 0;
+}
+
 .product-bottom {
   display: flex;
   align-items: center;
@@ -740,9 +828,9 @@ a {
 
 .product-price {
   color: var(--red);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .product-add {
@@ -767,6 +855,18 @@ a {
   grid-column: 1 / -1;
   padding: 36px 20px;
   color: var(--muted);
+  text-align: center;
+}
+
+.wholesale-note {
+  margin: 0 0 35px;
+  padding: 14px 16px;
+  border: 1px solid #f1d27b;
+  border-radius: 8px;
+  background: #fff8df;
+  color: #6e5011;
+  font-size: 12px;
+  line-height: 1.5;
   text-align: center;
 }
 
@@ -1216,8 +1316,14 @@ a {
 
 .drawer-item p {
   margin: 0;
-  color: var(--red);
+  color: var(--muted);
   font-size: 12px;
+  line-height: 1.45;
+}
+
+.drawer-item .drawer-item-total {
+  margin-top: 3px;
+  color: var(--red);
   font-weight: 700;
 }
 

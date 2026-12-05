@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, inspect, text
 
 
 _database_file = tempfile.NamedTemporaryFile(prefix="pampushka-test-", suffix=".sqlite", delete=False)
@@ -17,7 +18,7 @@ os.environ["SEED_STAFF_PASSWORD"] = "test-password-only"
 os.environ["SEED_DEMO_DATA"] = "true"
 atexit.register(lambda: _database_path.unlink(missing_ok=True))
 
-from backend.main import app  # noqa: E402
+from backend.main import app, ensure_catalog_columns  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -31,9 +32,21 @@ def test_menu_is_seeded(client):
 
     assert response.status_code == 200
     data = response.json()
-    assert len(data["categories"]) == 6
-    assert len(data["items"]) == 18
-    assert {item["id"] for item in data["items"]} >= {"meat-samsa", "croissant"}
+    assert len(data["categories"]) == 8
+    assert len(data["items"]) == 192
+    assert {category["id"] for category in data["categories"]} == {
+        "showcase", "baking", "samsa", "pies", "buns", "cookies", "semifinished", "preserves"
+    }
+
+    products = {item["name"]["ru"]: item for item in data["items"]}
+    assert products["Пирожки с картошкой"]["price"] == 350
+    assert products["Пирожки с картошкой"]["unit"] == "piece"
+    assert products["Безе"]["price"] == 6200
+    assert products["Безе"]["unit"] == "kg"
+    assert products["Тарталетки"]["price"] == 1620
+    assert products["Тарталетки"]["unit"] == "pack"
+    assert products["Тарталетки"]["size"] == "12 шт."
+    assert products["Абрикос, вишня, слива"]["size"] == "2 л"
 
 
 def test_public_order_validates_and_uses_database_prices(client):
@@ -45,7 +58,7 @@ def test_public_order_validates_and_uses_database_prices(client):
             "order_type": "delivery",
             "delivery_address": "",
             "payment_method": "kaspi",
-            "items": [{"product_id": "croissant", "quantity": 2}],
+            "items": [{"product_id": "baking-savory-to-go-pirozhki-s-kartoshkoi-piece", "quantity": 2}],
         },
     )
     assert invalid.status_code == 422
@@ -59,17 +72,18 @@ def test_public_order_validates_and_uses_database_prices(client):
             "preferred_time": "18:30",
             "delivery_address": "Demo address",
             "payment_method": "kaspi",
-            "items": [{"product_id": "croissant", "quantity": 2}],
+            "items": [{"product_id": "baking-savory-to-go-pirozhki-s-kartoshkoi-piece", "quantity": 2}],
         },
     )
 
     assert response.status_code == 201
     order = response.json()
     assert order["number"].startswith("P-")
-    assert order["subtotal"] == 980
+    assert order["subtotal"] == 700
     assert order["status"] == "new"
     assert order["payment_status"] == "simulated"
-    assert order["items"][0]["unit_price"] == 490
+    assert order["items"][0]["unit_price"] == 350
+    assert order["items"][0]["unit"] == "piece"
 
     onsite_without_branch = client.post(
         "/api/v1/orders",
@@ -79,7 +93,7 @@ def test_public_order_validates_and_uses_database_prices(client):
             "order_type": "onsite",
             "preferred_time": "19:00",
             "payment_method": "jusan",
-            "items": [{"product_id": "apple-pie", "quantity": 1}],
+            "items": [{"product_id": "samsa-piece-samsa-s-myasom-uigurskaya-piece", "quantity": 1}],
         },
     )
     assert onsite_without_branch.status_code == 422
@@ -93,12 +107,28 @@ def test_public_order_validates_and_uses_database_prices(client):
             "preferred_time": "19:00",
             "branch_id": "astana-main",
             "payment_method": "jusan",
-            "items": [{"product_id": "apple-pie", "quantity": 1}],
+            "items": [{"product_id": "samsa-piece-samsa-s-myasom-uigurskaya-piece", "quantity": 1}],
         },
     )
     assert onsite.status_code == 201
     assert onsite.json()["branch"]["id"] == "astana-main"
-    assert onsite.json()["subtotal"] == 780
+    assert onsite.json()["subtotal"] == 480
+
+    by_weight = client.post(
+        "/api/v1/orders",
+        json={
+            "customer_name": "Demo customer",
+            "customer_phone": "+7 700 000 00 00",
+            "order_type": "delivery",
+            "preferred_time": "20:00",
+            "delivery_address": "Demo address",
+            "payment_method": "kaspi",
+            "items": [{"product_id": "baking-by-weight-beze-kg", "quantity": 2}],
+        },
+    )
+    assert by_weight.status_code == 201
+    assert by_weight.json()["subtotal"] == 12400
+    assert by_weight.json()["items"][0]["unit"] == "kg"
 
 
 def test_staff_authentication_filters_and_status_history(client):
@@ -142,3 +172,32 @@ def test_staff_authentication_filters_and_status_history(client):
         json={"status": "confirmed"},
     )
     assert invalid_transition.status_code == 409
+
+
+def test_existing_database_gets_catalog_columns(monkeypatch, tmp_path):
+    legacy_engine = create_engine(f"sqlite:///{tmp_path / 'legacy.sqlite'}")
+    with legacy_engine.begin() as connection:
+        connection.execute(text("CREATE TABLE categories (id TEXT PRIMARY KEY, name JSON, position INTEGER)"))
+        connection.execute(
+            text(
+                "CREATE TABLE products (id TEXT PRIMARY KEY, category_id TEXT, name JSON, "
+                "price INTEGER, image TEXT, featured BOOLEAN, is_available BOOLEAN)"
+            )
+        )
+        connection.execute(
+            text(
+                "CREATE TABLE order_items (id INTEGER PRIMARY KEY, order_id INTEGER, product_id TEXT, "
+                "product_name TEXT, unit_price INTEGER, quantity INTEGER)"
+            )
+        )
+
+    monkeypatch.setattr("backend.main.engine", legacy_engine)
+    ensure_catalog_columns()
+    inspector = inspect(legacy_engine)
+
+    assert {column["name"] for column in inspector.get_columns("categories")} >= {"subcategories"}
+    assert {column["name"] for column in inspector.get_columns("products")} >= {
+        "subcategory", "description", "unit", "size"
+    }
+    assert {column["name"] for column in inspector.get_columns("order_items")} >= {"unit"}
+    legacy_engine.dispose()

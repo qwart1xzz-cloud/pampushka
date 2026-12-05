@@ -4,21 +4,34 @@ from typing import Dict, List, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
+class SubcategoryOutput(BaseModel):
+    id: str
+    name: Dict[str, str]
+
+
 class CategoryOutput(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
     name: Dict[str, str]
     position: int
+    subcategories: List[SubcategoryOutput]
 
 
 class ProductOutput(BaseModel):
     id: str
     category: str
+    subcategory: str
     featured: bool
     price: int
+    unit: str
+    size: Optional[str]
+    description: str
     image: str
     name: Dict[str, str]
+    name_ru: str
+    name_kz: str
+    name_en: str
 
 
 class BranchOutput(BaseModel):

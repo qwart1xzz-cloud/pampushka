@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Pampushka bakery placeholder">
+  <rect width="640" height="480" fill="#f3e8d8"/>
+  <circle cx="320" cy="248" r="152" fill="#fffaf2"/>
+  <path d="M183 278c0-70 58-126 137-126s137 56 137 126v30H183z" fill="#c56c3b"/>
+  <path d="M207 260c18-55 59-83 113-83 53 0 95 28 113 83" fill="none" stroke="#f4b400" stroke-linecap="round" stroke-width="18"/>
+  <path d="M245 243c14-30 37-45 75-45m76 45c-14-30-37-45-75-45" fill="none" stroke="#fff0c8" stroke-linecap="round" stroke-width="10"/>
+  <path d="M168 324h304" stroke="#a81c1c" stroke-linecap="round" stroke-width="12"/>
+  <text x="320" y="384" fill="#a81c1c" font-family="Georgia,serif" font-size="27" text-anchor="middle">Pampushka</text>
+</svg>

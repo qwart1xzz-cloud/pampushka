@@ -1,4 +1,7 @@
+import json
+import re
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Dict, List
 
 from sqlalchemy import select
@@ -16,107 +19,11 @@ from .models import (
 from .security import hash_password
 
 
-CATEGORIES = [
-    {"id": "showcase", "name": {"ru": "Витрина", "kk": "Витрина", "en": "Our favorites"}, "position": 0},
-    {"id": "baking", "name": {"ru": "Выпечка", "kk": "Пісірме", "en": "Bakery"}, "position": 1},
-    {"id": "samsa", "name": {"ru": "Самса", "kk": "Самса", "en": "Samsa"}, "position": 2},
-    {"id": "pies", "name": {"ru": "Пироги", "kk": "Бәліштер", "en": "Pies"}, "position": 3},
-    {"id": "buns", "name": {"ru": "Булочки", "kk": "Тоқаштар", "en": "Buns"}, "position": 4},
-    {"id": "cookies", "name": {"ru": "Печенье", "kk": "Печенье", "en": "Cookies"}, "position": 5},
-]
-
-PRODUCTS = [
-    {
-        "id": "meat-samsa", "category_id": "samsa", "featured": True, "price": 650,
-        "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Самса с говядиной", "kk": "Сиыр еті қосылған самса", "en": "Beef samsa"},
-    },
-    {
-        "id": "cinnamon-roll", "category_id": "buns", "featured": True, "price": 550,
-        "image": "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Улитка с корицей", "kk": "Даршын қосылған тоқаш", "en": "Cinnamon swirl"},
-    },
-    {
-        "id": "apple-pie", "category_id": "pies", "featured": True, "price": 780,
-        "image": "https://images.unsplash.com/photo-1535920527002-b35e96722eb9?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Яблочный пирог", "kk": "Алма бәліші", "en": "Apple pie"},
-    },
-    {
-        "id": "croissant", "category_id": "baking", "featured": True, "price": 490,
-        "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Слоёный круассан", "kk": "Қатпарлы круассан", "en": "Flaky croissant"},
-    },
-    {
-        "id": "chocolate-cookie", "category_id": "cookies", "featured": True, "price": 350,
-        "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Печенье с шоколадом", "kk": "Шоколады бар печенье", "en": "Chocolate chip cookie"},
-    },
-    {
-        "id": "cheese-bun", "category_id": "buns", "featured": True, "price": 420,
-        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Булочка с сыром", "kk": "Ірімшік қосылған тоқаш", "en": "Cheese bun"},
-    },
-    {
-        "id": "chicken-samsa", "category_id": "samsa", "featured": False, "price": 590,
-        "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Самса с курицей", "kk": "Тауық еті қосылған самса", "en": "Chicken samsa"},
-    },
-    {
-        "id": "pumpkin-samsa", "category_id": "samsa", "featured": False, "price": 480,
-        "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Самса с тыквой", "kk": "Асқабақ қосылған самса", "en": "Pumpkin samsa"},
-    },
-    {
-        "id": "meat-pie", "category_id": "pies", "featured": False, "price": 850,
-        "image": "https://images.unsplash.com/photo-1535920527002-b35e96722eb9?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Пирог с мясом", "kk": "Ет бәліші", "en": "Meat pie"},
-    },
-    {
-        "id": "berry-pie", "category_id": "pies", "featured": False, "price": 820,
-        "image": "https://images.unsplash.com/photo-1535920527002-b35e96722eb9?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Ягодный пирог", "kk": "Жидек бәліші", "en": "Berry pie"},
-    },
-    {
-        "id": "vanilla-bun", "category_id": "buns", "featured": False, "price": 390,
-        "image": "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Ванильная булочка", "kk": "Ванильді тоқаш", "en": "Vanilla bun"},
-    },
-    {
-        "id": "poppy-bun", "category_id": "buns", "featured": False, "price": 450,
-        "image": "https://images.unsplash.com/photo-1608198093002-ad4e005484c1?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Булочка с маком", "kk": "Көкнәрлі тоқаш", "en": "Poppy seed bun"},
-    },
-    {
-        "id": "shortbread", "category_id": "cookies", "featured": False, "price": 320,
-        "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Песочное печенье", "kk": "Үгілмелі печенье", "en": "Shortbread cookies"},
-    },
-    {
-        "id": "oat-cookie", "category_id": "cookies", "featured": False, "price": 300,
-        "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Овсяное печенье", "kk": "Сұлы печеньесі", "en": "Oat cookies"},
-    },
-    {
-        "id": "curd-cookie", "category_id": "cookies", "featured": False, "price": 380,
-        "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Творожное печенье", "kk": "Ірімшікті печенье", "en": "Cottage cheese cookies"},
-    },
-    {
-        "id": "cheese-croissant", "category_id": "baking", "featured": False, "price": 570,
-        "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Круассан с сыром", "kk": "Ірімшікті круассан", "en": "Cheese croissant"},
-    },
-    {
-        "id": "cottage-puff", "category_id": "baking", "featured": False, "price": 520,
-        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Слойка с творогом", "kk": "Ірімшік қосылған қаттама", "en": "Cottage cheese puff"},
-    },
-    {
-        "id": "cherry-puff", "category_id": "baking", "featured": False, "price": 490,
-        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=720&q=85",
-        "name": {"ru": "Слойка с вишней", "kk": "Шие қосылған қаттама", "en": "Cherry puff pastry"},
-    },
-]
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG_PATH = ROOT / "js" / "menu-data.js"
+CATALOG_PATTERN = re.compile(
+    r"window\.PAMPUSHKA_MENU_DATA\s*=\s*JSON\.parse\(String\.raw`([\s\S]*?)`\);"
+)
 
 BRANCHES = [
     {
@@ -131,24 +38,65 @@ BRANCHES = [
 ]
 
 
+def load_catalog() -> Dict[str, List[dict]]:
+    source = CATALOG_PATH.read_text(encoding="utf-8")
+    match = CATALOG_PATTERN.search(source)
+    if not match:
+        raise RuntimeError(f"Could not find the JSON catalog in {CATALOG_PATH}")
+    catalog = json.loads(match.group(1))
+    if not isinstance(catalog.get("categories"), list) or not isinstance(catalog.get("items"), list):
+        raise RuntimeError(f"Invalid menu catalog structure in {CATALOG_PATH}")
+    return catalog
+
+
 def seed_database(
     db: Session,
     seed_demo_data: bool,
     staff_email: str,
     staff_password: str,
 ) -> None:
-    for data in CATEGORIES:
-        if db.get(Category, data["id"]) is None:
+    catalog = load_catalog()
+    categories = catalog["categories"]
+    items = catalog["items"]
+
+    for data in categories:
+        category = db.get(Category, data["id"])
+        if category is None:
             db.add(Category(**data))
+        else:
+            category.name = data["name"]
+            category.position = data["position"]
+            category.subcategories = data["subcategories"]
 
     for data in BRANCHES:
         if db.get(Branch, data["id"]) is None:
             db.add(Branch(**data))
 
     db.flush()
-    for data in PRODUCTS:
-        if db.get(Product, data["id"]) is None:
-            db.add(Product(**data, is_available=True))
+    item_ids = {data["id"] for data in items}
+    for product in db.scalars(select(Product)).all():
+        product.is_available = product.id in item_ids
+
+    for data in items:
+        names = {
+            "ru": data["name_ru"],
+            "kk": data["name_kz"] or data["name_ru"],
+            "en": data["name_en"] or data["name_ru"],
+        }
+        product = db.get(Product, data["id"])
+        if product is None:
+            product = Product(id=data["id"], category_id=data["category"], name=names)
+            db.add(product)
+        product.category_id = data["category"]
+        product.subcategory = data["subcategory"]
+        product.name = names
+        product.description = data["description"]
+        product.price = data["price"]
+        product.unit = data["unit"]
+        product.size = data["size"] or None
+        product.image = data["image"]
+        product.featured = data["featured"]
+        product.is_available = True
 
     if staff_email and staff_password and db.scalar(select(Employee).where(Employee.email == staff_email)) is None:
         db.add(
@@ -168,7 +116,16 @@ def seed_database(
 
 def _seed_demo_orders(db: Session) -> None:
     branch = db.get(Branch, "astana-main")
-    products = {product.id: product for product in db.scalars(select(Product)).all()}
+    products = {
+        product.id: product
+        for product in db.scalars(
+            select(Product).where(Product.is_available.is_(True)).order_by(Product.id)
+        ).all()
+    }
+    product_ids = list(products)
+    if len(product_ids) < 4:
+        return
+
     demo = [
         {
             "customer_name": "Демо-заказ — новый",
@@ -182,7 +139,7 @@ def _seed_demo_orders(db: Session) -> None:
             "payment_status": "simulated",
             "status": "new",
             "created_at": datetime.now(timezone.utc) - timedelta(minutes=12),
-            "items": [("meat-samsa", 2), ("cinnamon-roll", 1)],
+            "items": [(product_ids[0], 2), (product_ids[1], 1)],
         },
         {
             "customer_name": "Демо-заказ — в работе",
@@ -196,7 +153,7 @@ def _seed_demo_orders(db: Session) -> None:
             "payment_status": "simulated",
             "status": "in_production",
             "created_at": datetime.now(timezone.utc) - timedelta(hours=1),
-            "items": [("apple-pie", 1), ("croissant", 3)],
+            "items": [(product_ids[2], 1), (product_ids[3], 3)],
         },
     ]
 
@@ -215,6 +172,7 @@ def _seed_demo_orders(db: Session) -> None:
                     product_id=product.id,
                     product_name=product.name["ru"],
                     unit_price=product.price,
+                    unit=product.unit,
                     quantity=quantity,
                 )
             )
