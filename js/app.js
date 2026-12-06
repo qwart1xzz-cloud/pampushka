@@ -89,7 +89,38 @@ const translations = {
     closeCart: "Закрыть корзину",
     continueShopping: "Продолжить покупки",
     sum: "Сумма заказа",
-    mapLabel: "Открыть Pampushka на карте 2ГИС"
+    mapLabel: "Открыть Pampushka на карте 2ГИС",
+    menuToggleOpen: "Открыть меню",
+    menuToggleClose: "Закрыть меню",
+    quickNavigation: "Быстрая навигация",
+    recentOrders: "Недавние заказы",
+    noRecentOrders: "У вас пока нет недавних заказов",
+    repeatOrder: "Повторить заказ",
+    repeatOrderAdded: "Товары из заказа добавлены в корзину",
+    repeatOrderPartial: "Некоторые позиции больше недоступны и не добавлены",
+    repeatOrderUnavailable: "Не удалось повторить заказ: его товары больше недоступны",
+    currentCart: "Текущая корзина",
+    openCart: "Открыть корзину",
+    branchesOnMap: "Филиалы на карте 2ГИС",
+    drawerLanguage: "Язык",
+    deliveryTerms: "Условия доставки и оплаты",
+    termsTitle: "Доставка и оплата",
+    termsDelivery: "Доставляем по Астане ежедневно с 08:00 до 22:00.",
+    termsPayments: "Оплатить заказ можно через Kaspi или Jusan.",
+    termsWholesale: "Для оптовых покупателей действуют скидки.",
+    closeTerms: "Закрыть",
+    contacts: "Контакты и связь",
+    drawerHours: "Ежедневно 08:00 – 22:00",
+    whatsapp: "Написать в WhatsApp",
+    instagram: "Наш Instagram",
+    orderNumber: "Заказ",
+    orderStatus: "Статус",
+    orderStatusNew: "Отправлен",
+    orderStatusConfirmed: "Подтверждён",
+    orderStatusProduction: "Готовится",
+    orderStatusReady: "Готов",
+    orderStatusIssued: "Выдан",
+    orderStatusCancelled: "Отменён"
   },
   kk: {
     pageTitle: "Pampushka — Үйде пісірілген нан өнімдері",
@@ -181,7 +212,38 @@ const translations = {
     closeCart: "Себетті жабу",
     continueShopping: "Сатып алуды жалғастыру",
     sum: "Тапсырыс сомасы",
-    mapLabel: "Pampushka-ны 2ГИС картасынан ашу"
+    mapLabel: "Pampushka-ны 2ГИС картасынан ашу",
+    menuToggleOpen: "Мәзірді ашу",
+    menuToggleClose: "Мәзірді жабу",
+    quickNavigation: "Жылдам навигация",
+    recentOrders: "Соңғы тапсырыстар",
+    noRecentOrders: "Әзірше соңғы тапсырыстарыңыз жоқ",
+    repeatOrder: "Тапсырысты қайталау",
+    repeatOrderAdded: "Тапсырыстағы тауарлар себетке қосылды",
+    repeatOrderPartial: "Кейбір тауарлар қолжетімсіз болғандықтан қосылмады",
+    repeatOrderUnavailable: "Тапсырысты қайталау мүмкін емес: тауарлар қолжетімсіз",
+    currentCart: "Ағымдағы себет",
+    openCart: "Себетті ашу",
+    branchesOnMap: "2ГИС картасындағы бөлімшелер",
+    drawerLanguage: "Тіл",
+    deliveryTerms: "Жеткізу және төлем шарттары",
+    termsTitle: "Жеткізу және төлем",
+    termsDelivery: "Астана бойынша күн сайын 08:00-ден 22:00-ге дейін жеткіземіз.",
+    termsPayments: "Тапсырысты Kaspi немесе Jusan арқылы төлеуге болады.",
+    termsWholesale: "Көтерме сатып алушыларға жеңілдіктер бар.",
+    closeTerms: "Жабу",
+    contacts: "Байланыс",
+    drawerHours: "Күн сайын 08:00 – 22:00",
+    whatsapp: "WhatsApp-қа жазу",
+    instagram: "Біздің Instagram",
+    orderNumber: "Тапсырыс",
+    orderStatus: "Мәртебесі",
+    orderStatusNew: "Жіберілді",
+    orderStatusConfirmed: "Расталды",
+    orderStatusProduction: "Дайындалуда",
+    orderStatusReady: "Дайын",
+    orderStatusIssued: "Берілді",
+    orderStatusCancelled: "Бас тартылды"
   },
   en: {
     pageTitle: "Pampushka — Homemade Bakery",
@@ -273,7 +335,38 @@ const translations = {
     closeCart: "Close cart",
     continueShopping: "Continue shopping",
     sum: "Order total",
-    mapLabel: "Open Pampushka on 2GIS"
+    mapLabel: "Open Pampushka on 2GIS",
+    menuToggleOpen: "Open menu",
+    menuToggleClose: "Close menu",
+    quickNavigation: "Quick navigation",
+    recentOrders: "Recent orders",
+    noRecentOrders: "You don't have any recent orders yet",
+    repeatOrder: "Order again",
+    repeatOrderAdded: "Items from the order were added to your cart",
+    repeatOrderPartial: "Some items are no longer available and were skipped",
+    repeatOrderUnavailable: "This order can't be repeated because its items are unavailable",
+    currentCart: "Current cart",
+    openCart: "Open cart",
+    branchesOnMap: "Branches on 2GIS",
+    drawerLanguage: "Language",
+    deliveryTerms: "Delivery and payment terms",
+    termsTitle: "Delivery and payment",
+    termsDelivery: "Daily delivery across Astana from 08:00 to 22:00.",
+    termsPayments: "Pay for your order with Kaspi or Jusan.",
+    termsWholesale: "Wholesale discounts are available.",
+    closeTerms: "Close",
+    contacts: "Contact us",
+    drawerHours: "Every day, 08:00 – 22:00",
+    whatsapp: "Message us on WhatsApp",
+    instagram: "Our Instagram",
+    orderNumber: "Order",
+    orderStatus: "Status",
+    orderStatusNew: "Placed",
+    orderStatusConfirmed: "Confirmed",
+    orderStatusProduction: "In preparation",
+    orderStatusReady: "Ready",
+    orderStatusIssued: "Picked up",
+    orderStatusCancelled: "Cancelled"
   }
 };
 
@@ -281,6 +374,11 @@ const languageLocale = { ru: "ru-RU", kk: "kk-KZ", en: "en-US" };
 const app = document.getElementById("app");
 const cartDrawer = document.getElementById("cart-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
+const siteDrawer = document.getElementById("site-drawer");
+const siteDrawerBackdrop = document.getElementById("site-drawer-backdrop");
+const siteMenuToggle = document.getElementById("site-menu-toggle");
+const termsDialog = document.getElementById("terms-dialog");
+const termsDialogContent = document.getElementById("terms-dialog-content");
 const toast = document.getElementById("toast");
 let itemById = new Map(window.menuItems.map((item) => [item.id, item]));
 let branchOptions = Array.isArray(window.menuBranches) ? window.menuBranches : [];
@@ -294,6 +392,7 @@ let paymentOptionsRevealed = false;
 let galleryTimer;
 let toastTimer;
 let drawerReturnFocus;
+let siteDrawerReturnFocus;
 let lastRenderedRouteName;
 let menuSearchQuery = "";
 
@@ -405,7 +504,10 @@ function updateChrome(routeName) {
   document.querySelector('meta[name="description"]').content = text("metaDescription");
   document.getElementById("brand-link").setAttribute("aria-label", text("brandHome"));
   document.getElementById("brand-caption").textContent = text("heroSubtitle");
-  document.getElementById("language-switch").setAttribute("aria-label", text("languageGroup"));
+  document.querySelectorAll(".language-switch").forEach((group) => group.setAttribute("aria-label", text("languageGroup")));
+  siteMenuToggle.setAttribute("aria-label", text(siteDrawer.hidden ? "menuToggleOpen" : "menuToggleClose"));
+  siteMenuToggle.setAttribute("aria-expanded", String(!siteDrawer.hidden));
+  siteDrawer.setAttribute("aria-label", `${text("navMenu")} Pampushka`);
   document.querySelectorAll("[data-language]").forEach((button) => {
     const active = button.dataset.language === language;
     button.classList.toggle("is-active", active);
@@ -865,6 +967,8 @@ function render() {
 
   updateChrome(route.name);
   if (!cartDrawer.hidden) renderDrawer();
+  if (!siteDrawer.hidden) renderSiteDrawer();
+  renderTermsDialog();
   lastRenderedRouteName = route.name;
 
   if (route.name === "payment" && paymentOptionsRevealed) {
@@ -876,6 +980,7 @@ function persistCart() {
   writeStorage("pampushka-cart", cart);
   updateChrome(currentRoute().name);
   if (!cartDrawer.hidden) renderDrawer();
+  if (!siteDrawer.hidden) renderSiteDrawer();
 }
 
 function showToast(message, success = false) {
@@ -962,8 +1067,218 @@ function renderDrawer() {
     `}`;
 }
 
+function getRecentOrders() {
+  const stored = readStorage("pampushka-recent-orders", []);
+  return Array.isArray(stored)
+    ? stored.filter((order) => order && typeof order === "object" && Array.isArray(order.items)).slice(0, 8)
+    : [];
+}
+
+function formatOrderDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat(languageLocale[language], { dateStyle: "medium", timeStyle: "short" }).format(date);
+}
+
+function orderStatusLabel(status) {
+  const labels = {
+    new: "orderStatusNew",
+    confirmed: "orderStatusConfirmed",
+    in_production: "orderStatusProduction",
+    ready: "orderStatusReady",
+    issued: "orderStatusIssued",
+    cancelled: "orderStatusCancelled"
+  };
+  return labels[status] ? text(labels[status]) : String(status || "");
+}
+
+function renderRecentOrders() {
+  const orders = getRecentOrders();
+  if (!orders.length) {
+    return `
+      <div class="recent-orders-empty">
+        <span aria-hidden="true">✦</span>
+        <p>${text("noRecentOrders")}</p>
+        <a class="button button-secondary button-block" href="#menu" data-close-site-drawer>${text("browseMenu")}</a>
+      </div>`;
+  }
+
+  return `<div class="recent-orders-list">${orders.map((order, index) => `
+    <article class="recent-order-card">
+      <div class="recent-order-heading">
+        <strong>${text("orderNumber")} ${escapeHtml(order.number || "—")}</strong>
+        <span class="recent-order-status">${escapeHtml(orderStatusLabel(order.status))}</span>
+      </div>
+      <time class="recent-order-date" datetime="${escapeHtml(order.createdAt || "")}">${escapeHtml(formatOrderDate(order.createdAt))}</time>
+      <p class="recent-order-type"><strong>${text("orderType")}:</strong> ${escapeHtml(order.orderType === "delivery" ? text("delivery") : text("onSite"))}</p>
+      <ul class="recent-order-items">
+        ${(Array.isArray(order.items) ? order.items : []).map((line) => {
+        if (!line || typeof line !== "object") return "";
+          const item = itemById.get(line.product_id);
+          const name = item ? itemName(item) : line.name || line.product_id || "";
+          return `<li><span>${escapeHtml(name)}</span><span>× ${escapeHtml(line.quantity)}</span></li>`;
+        }).join("")}
+      </ul>
+      <div class="recent-order-total"><span>${text("total")}</span><strong>${money(Number(order.total) || 0)}</strong></div>
+      <button class="button button-secondary button-block" type="button" data-repeat-order="${index}">${text("repeatOrder")}</button>
+    </article>`).join("")}</div>`;
+}
+
+function renderSiteDrawer() {
+  const categories = window.menuCategories.map((category) => `
+    <a class="site-menu-category" href="#menu/${escapeHtml(category.id)}" data-close-site-drawer>${escapeHtml(categoryName(category))}</a>
+  `).join("");
+  siteDrawer.innerHTML = `
+    <header class="site-drawer-header">
+      <div class="site-drawer-brand">
+        <strong>Pampushka</strong>
+        <span>${text("heroSubtitle")}</span>
+        <span class="site-drawer-halal">${text("halal")}</span>
+      </div>
+      <button class="drawer-close" type="button" data-close-site-drawer aria-label="${text("menuToggleClose")}">×</button>
+    </header>
+    <div class="site-drawer-content">
+      <nav class="site-drawer-section" aria-label="${text("quickNavigation")}">
+        <h2>${text("quickNavigation")}</h2>
+        <a class="site-drawer-link" href="#home" data-close-site-drawer><span aria-hidden="true">⌂</span>${text("navHome")}<span aria-hidden="true">→</span></a>
+        <div class="site-menu-links">
+          <a class="site-drawer-link" href="#menu" data-close-site-drawer><span aria-hidden="true">☷</span>${text("navMenu")}<span aria-hidden="true">→</span></a>
+          <div class="site-menu-categories">${categories}</div>
+        </div>
+        <button class="site-drawer-link site-drawer-cart" type="button" data-open-cart>
+          <span aria-hidden="true">🛒</span>
+          <span class="site-drawer-cart-copy"><strong>${text("currentCart")}</strong><small>${cartQuantity()} ${text("itemsCount")} · ${money(cartTotal())}</small></span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <a class="site-drawer-link" href="https://2gis.kz/astana/search/Pampushka" data-map-link><span aria-hidden="true">⌖</span>${text("branchesOnMap")}<span aria-hidden="true">↗</span></a>
+      </nav>
+      <section class="site-drawer-section recent-orders-section" aria-labelledby="recent-orders-title">
+        <div class="site-drawer-section-heading">
+          <h2 id="recent-orders-title">${text("recentOrders")}</h2>
+          <span class="recent-orders-count">${getRecentOrders().length}</span>
+        </div>
+        ${renderRecentOrders()}
+      </section>
+      <section class="site-drawer-section site-drawer-settings">
+        <h2>${text("drawerLanguage")}</h2>
+        <div class="language-switch site-drawer-language" role="group" aria-label="${text("languageGroup")}">
+          <button type="button" data-language="kk" aria-label="Қазақша">ҚАЗ</button>
+          <button type="button" data-language="ru" aria-label="Русский">РУС</button>
+          <button type="button" data-language="en" aria-label="English">ENG</button>
+        </div>
+        <button class="site-terms-button" type="button" data-open-terms>${text("deliveryTerms")}<span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+    <footer class="site-drawer-contacts">
+      <h2>${text("contacts")}</h2>
+      <p class="site-drawer-hours"><span aria-hidden="true">◷</span>${text("drawerHours")}</p>
+      <a href="tel:+77753508216">${text("orderPhone")}: +7 (775) 350 82 16</a>
+      <a href="tel:+77086644917">${text("callCenter")}: +7 (708) 664 49 17</a>
+      <div class="site-contact-actions">
+        <a class="site-contact-whatsapp" href="https://wa.me/77753508216" target="_blank" rel="noopener noreferrer">${text("whatsapp")}</a>
+        <a class="site-contact-instagram" href="https://instagram.com/pampushka_v_astane" target="_blank" rel="noopener noreferrer">${text("instagram")}<small>@pampushka_v_astane</small></a>
+      </div>
+    </footer>`;
+}
+
+function renderTermsDialog() {
+  termsDialogContent.innerHTML = `
+    <header class="terms-dialog-header">
+      <div><span class="eyebrow">${text("brandHome")}</span><h2 id="terms-dialog-title">${text("termsTitle")}</h2></div>
+      <button class="drawer-close" type="button" data-close-terms aria-label="${text("closeTerms")}">×</button>
+    </header>
+    <div class="terms-dialog-body">
+      <p><span aria-hidden="true">🚙</span>${text("termsDelivery")}</p>
+      <p><span aria-hidden="true">💳</span>${text("termsPayments")}</p>
+      <p><span aria-hidden="true">✦</span>${text("termsWholesale")}</p>
+    </div>`;
+}
+
+function saveRecentOrder(order, entries) {
+  const serverItems = new Map((Array.isArray(order.items) ? order.items : []).map((line) => [line.product_id, line]));
+  const items = entries.map(({ item, quantity }) => {
+    const serverItem = serverItems.get(item.id);
+    const unitPrice = Number.isFinite(Number(serverItem?.unit_price)) ? Number(serverItem.unit_price) : item.price;
+    const itemQuantity = Number.isInteger(serverItem?.quantity) ? serverItem.quantity : quantity;
+    return {
+      product_id: item.id,
+      name: itemName(item),
+      quantity: itemQuantity,
+      unit_price: unitPrice,
+      total: unitPrice * itemQuantity
+    };
+  });
+  const calculatedTotal = items.reduce((sum, item) => sum + item.total, 0);
+  const recentOrder = {
+    number: String(order.number || order.id || ""),
+    createdAt: order.created_at || new Date().toISOString(),
+    orderType: order.order_type || fulfillment,
+    total: Number.isFinite(Number(order.subtotal)) ? Number(order.subtotal) : calculatedTotal,
+    status: order.status || "new",
+    items
+  };
+  const orders = getRecentOrders().filter((entry) => entry.number !== recentOrder.number);
+  orders.unshift(recentOrder);
+  writeStorage("pampushka-recent-orders", orders.slice(0, 8));
+}
+
+function repeatRecentOrder(order, index) {
+  let added = 0;
+  let skipped = 0;
+  for (const line of Array.isArray(order.items) ? order.items : []) {
+    if (!line || typeof line !== "object") {
+      skipped += 1;
+      continue;
+    }
+    const quantity = Number(line.quantity);
+    if (!itemById.has(line.product_id) || !Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
+      skipped += 1;
+      continue;
+    }
+    cart[line.product_id] = (cart[line.product_id] || 0) + quantity;
+    added += 1;
+  }
+  if (!added) {
+    showToast(text("repeatOrderUnavailable"));
+    return;
+  }
+  persistCart();
+  showToast(text(skipped ? "repeatOrderPartial" : "repeatOrderAdded"));
+  requestAnimationFrame(() => siteDrawer.querySelector(`[data-repeat-order="${index}"]`)?.focus());
+}
+
+function openSiteDrawer() {
+  siteDrawerReturnFocus = document.activeElement;
+  renderSiteDrawer();
+  siteDrawer.hidden = false;
+  siteDrawerBackdrop.hidden = false;
+  siteMenuToggle.setAttribute("aria-label", text("menuToggleClose"));
+  siteMenuToggle.setAttribute("aria-expanded", "true");
+  document.body.classList.add("is-drawer-open");
+  requestAnimationFrame(() => {
+    siteDrawer.classList.add("is-open");
+    siteDrawerBackdrop.classList.add("is-open");
+    siteDrawer.querySelector("[data-close-site-drawer]")?.focus();
+  });
+}
+
+function closeSiteDrawer(restoreFocus = true) {
+  if (siteDrawer.hidden) return;
+  siteDrawer.classList.remove("is-open");
+  siteDrawerBackdrop.classList.remove("is-open");
+  siteMenuToggle.setAttribute("aria-label", text("menuToggleOpen"));
+  siteMenuToggle.setAttribute("aria-expanded", "false");
+  window.setTimeout(() => {
+    siteDrawer.hidden = true;
+    siteDrawerBackdrop.hidden = true;
+    if (cartDrawer.hidden && !termsDialog.open) document.body.classList.remove("is-drawer-open");
+    if (restoreFocus) siteDrawerReturnFocus?.focus();
+  }, 300);
+}
+
 function openDrawer() {
   drawerReturnFocus = document.activeElement;
+  if (siteDrawer.contains(drawerReturnFocus)) drawerReturnFocus = siteMenuToggle;
   renderDrawer();
   cartDrawer.hidden = false;
   drawerBackdrop.hidden = false;
@@ -1028,7 +1343,9 @@ async function completeDemoPayment(method) {
     throw new Error(`Unknown payment method: ${method}`);
   }
 
-  const order = await submitOrderToStaffAPI(fulfillment, cartEntries(), method);
+  const entries = cartEntries();
+  const order = await submitOrderToStaffAPI(fulfillment, entries, method);
+  saveRecentOrder(order, entries);
   cart = {};
   fulfillment = "";
   deliveryDetails = {};
@@ -1062,9 +1379,53 @@ document.addEventListener("click", (event) => {
 
   const languageButton = target.closest("[data-language]");
   if (languageButton) {
+    const languageGroup = languageButton.closest("#site-drawer") ? siteDrawer : document.getElementById("language-switch");
     language = languageButton.dataset.language;
     writeStorage("pampushka-language", language);
     render();
+    languageGroup.querySelector(`[data-language="${language}"]`)?.focus();
+    return;
+  }
+
+  if (target.closest("#site-menu-toggle")) {
+    if (siteDrawer.hidden) openSiteDrawer();
+    else closeSiteDrawer();
+    return;
+  }
+
+  if (target.closest("#site-drawer-backdrop")) {
+    closeSiteDrawer();
+    return;
+  }
+
+  if (target.closest("[data-open-cart]")) {
+    closeSiteDrawer(false);
+    window.setTimeout(openDrawer, 300);
+    return;
+  }
+
+  const repeatOrderButton = target.closest("[data-repeat-order]");
+  if (repeatOrderButton) {
+    const index = Number(repeatOrderButton.dataset.repeatOrder);
+    const order = getRecentOrders()[index];
+    if (order) repeatRecentOrder(order, index);
+    else showToast(text("repeatOrderUnavailable"));
+    return;
+  }
+
+  if (target.closest("[data-open-terms]")) {
+    termsDialog.showModal();
+    termsDialog.querySelector("[data-close-terms]")?.focus();
+    return;
+  }
+
+  if (target.closest("[data-close-terms]")) {
+    termsDialog.close();
+    return;
+  }
+
+  if (target.closest("[data-close-site-drawer]")) {
+    closeSiteDrawer();
     return;
   }
 
@@ -1122,7 +1483,10 @@ document.addEventListener("click", (event) => {
   }
 
   const mapLink = target.closest("[data-map-link]");
-  if (mapLink) openMap(event);
+  if (mapLink) {
+    if (!siteDrawer.hidden) closeSiteDrawer(false);
+    openMap(event);
+  }
 });
 
 document.addEventListener("input", (event) => {
@@ -1158,7 +1522,14 @@ document.addEventListener("submit", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !cartDrawer.hidden) closeDrawer();
+  if (event.key !== "Escape") return;
+  if (termsDialog.open) termsDialog.close();
+  else if (!siteDrawer.hidden) closeSiteDrawer();
+  else if (!cartDrawer.hidden) closeDrawer();
+});
+
+termsDialog.addEventListener("click", (event) => {
+  if (event.target === termsDialog) termsDialog.close();
 });
 
 document.addEventListener("pointerdown", (event) => {

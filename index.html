@@ -23,6 +23,11 @@
       </nav>
 
       <div class="header-actions">
+        <button class="menu-toggle" id="site-menu-toggle" type="button" aria-label="Открыть меню" aria-controls="site-drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
         <div class="language-switch" id="language-switch" role="group" aria-label="Язык сайта">
           <button type="button" data-language="kk" aria-label="Қазақша">ҚАЗ</button>
           <button type="button" data-language="ru" aria-label="Русский">РУС</button>
@@ -43,6 +48,11 @@
     <main id="app" tabindex="-1"></main>
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
     <aside class="cart-drawer" id="cart-drawer" aria-label="Корзина" aria-modal="true" role="dialog" hidden></aside>
+    <div class="site-drawer-backdrop" id="site-drawer-backdrop" hidden></div>
+    <aside class="site-drawer" id="site-drawer" role="dialog" aria-modal="true" aria-label="Меню Pampushka" hidden></aside>
+    <dialog class="terms-dialog" id="terms-dialog" aria-labelledby="terms-dialog-title">
+      <div id="terms-dialog-content"></div>
+    </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="js/menu-data.js"></script>
