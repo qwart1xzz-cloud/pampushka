@@ -475,10 +475,6 @@ function renderHome() {
         <span class="eyebrow">${text("heroEyebrow")}</span>
         <h1 class="hero-title">Pampushka<span>${text("heroSubtitle")}</span></h1>
         <p class="hero-description">${text("heroDescription")}</p>
-        <div class="button-row">
-          <a class="button button-primary" href="#menu">${text("seeMenu")} <span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href="https://2gis.kz/astana/search/Pampushka" data-map-link>${text("findOnMap")} <span aria-hidden="true">↗</span></a>
-        </div>
         <span class="hero-badge">${text("halal")}</span>
       </div>
       <div class="hero-stamp" aria-hidden="true">
