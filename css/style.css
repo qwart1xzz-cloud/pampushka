@@ -478,6 +478,14 @@ a {
   transform: translateY(0);
 }
 
+.gallery-card-category {
+  display: block;
+  margin-bottom: 3px;
+  color: rgb(255 255 255 / 78%);
+  font-size: 9px;
+  font-weight: 700;
+}
+
 .gallery-product-name {
   display: block;
   max-width: 150px;
@@ -780,6 +788,9 @@ a {
 }
 
 .product-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 12px;
 }
 
@@ -824,6 +835,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-top: auto;
 }
 
 .product-price {

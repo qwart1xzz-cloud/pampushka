@@ -2,7 +2,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Dict, List
+from typing import Any, Dict, List
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -25,27 +25,16 @@ CATALOG_PATTERN = re.compile(
     r"window\.PAMPUSHKA_MENU_DATA\s*=\s*JSON\.parse\(String\.raw`([\s\S]*?)`\);"
 )
 
-BRANCHES = [
-    {
-        "id": "astana-main",
-        "name": {
-            "ru": "Pampushka — Астана (адрес уточняется)",
-            "kk": "Pampushka — Астана (мекенжайы нақтылануда)",
-            "en": "Pampushka — Astana (address to be confirmed)",
-        },
-        "address": None,
-    }
-]
-
-
-def load_catalog() -> Dict[str, List[dict]]:
+def load_catalog() -> Dict[str, Any]:
     source = CATALOG_PATH.read_text(encoding="utf-8")
     match = CATALOG_PATTERN.search(source)
     if not match:
         raise RuntimeError(f"Could not find the JSON catalog in {CATALOG_PATH}")
     catalog = json.loads(match.group(1))
-    if not isinstance(catalog.get("categories"), list) or not isinstance(catalog.get("items"), list):
+    if not all(isinstance(catalog.get(key), list) for key in ("categories", "branches", "items")):
         raise RuntimeError(f"Invalid menu catalog structure in {CATALOG_PATH}")
+    if not isinstance(catalog.get("placeholderImage"), str) or not catalog["placeholderImage"]:
+        raise RuntimeError(f"Missing placeholder image in {CATALOG_PATH}")
     return catalog
 
 
@@ -57,7 +46,9 @@ def seed_database(
 ) -> None:
     catalog = load_catalog()
     categories = catalog["categories"]
+    branches = catalog["branches"]
     items = catalog["items"]
+    placeholder_image = catalog["placeholderImage"]
 
     for data in categories:
         category = db.get(Category, data["id"])
@@ -68,11 +59,18 @@ def seed_database(
             category.position = data["position"]
             category.subcategories = data["subcategories"]
 
-    for data in BRANCHES:
-        if db.get(Branch, data["id"]) is None:
+    for data in branches:
+        branch = db.get(Branch, data["id"])
+        if branch is None:
             db.add(Branch(**data))
-
+        else:
+            branch.name = data["name"]
+            branch.address = data["address"]
     db.flush()
+    branch_ids = {data["id"] for data in branches}
+    for branch in db.scalars(select(Branch)).all():
+        branch.is_active = branch.id in branch_ids
+
     item_ids = {data["id"] for data in items}
     for product in db.scalars(select(Product)).all():
         product.is_available = product.id in item_ids
@@ -94,7 +92,7 @@ def seed_database(
         product.price = data["price"]
         product.unit = data["unit"]
         product.size = data["size"] or None
-        product.image = data["image"]
+        product.image = placeholder_image
         product.featured = data["featured"]
         product.is_available = True
 
@@ -111,11 +109,11 @@ def seed_database(
 
     db.flush()
     if seed_demo_data and db.scalar(select(Order.id).limit(1)) is None:
-        _seed_demo_orders(db)
+        _seed_demo_orders(db, branches[0]["id"])
 
 
-def _seed_demo_orders(db: Session) -> None:
-    branch = db.get(Branch, "astana-main")
+def _seed_demo_orders(db: Session, branch_id: str) -> None:
+    branch = db.get(Branch, branch_id)
     products = {
         product.id: product
         for product in db.scalars(

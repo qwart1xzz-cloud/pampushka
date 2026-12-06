@@ -1,5 +1,6 @@
 // Catalog JSON is shared with the backend seed loader; edit product fields here.
 window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
+  "placeholderImage": "images/menu-placeholder.svg",
   "categories": [
     {
       "id": "showcase",
@@ -274,6 +275,188 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       ]
     }
   ],
+  "branches": [
+    {
+      "id": "branch-01-uly-dala-67",
+      "name": {
+        "ru": "Проспект Улы Дала, 67",
+        "kk": "Проспект Улы Дала, 67",
+        "en": "Проспект Улы Дала, 67"
+      },
+      "address": "Проспект Улы Дала, 67"
+    },
+    {
+      "id": "branch-02-uly-dala-31",
+      "name": {
+        "ru": "Проспект Улы Дала, 31",
+        "kk": "Проспект Улы Дала, 31",
+        "en": "Проспект Улы Дала, 31"
+      },
+      "address": "Проспект Улы Дала, 31"
+    },
+    {
+      "id": "branch-03-rozy-baglanovoy-6-4",
+      "name": {
+        "ru": "Улица Розы Баглановой, 6/4",
+        "kk": "Улица Розы Баглановой, 6/4",
+        "en": "Улица Розы Баглановой, 6/4"
+      },
+      "address": "Улица Розы Баглановой, 6/4"
+    },
+    {
+      "id": "branch-04-stepana-razina-lane-18b",
+      "name": {
+        "ru": "1-й переулок Степана Разина, 18Б",
+        "kk": "1-й переулок Степана Разина, 18Б",
+        "en": "1-й переулок Степана Разина, 18Б"
+      },
+      "address": "1-й переулок Степана Разина, 18Б"
+    },
+    {
+      "id": "branch-05-manhattan-4-aiteke-bi-14",
+      "name": {
+        "ru": "ЖК Manhattan-4, улица Айтеке би, 14",
+        "kk": "ЖК Manhattan-4, улица Айтеке би, 14",
+        "en": "ЖК Manhattan-4, улица Айтеке би, 14"
+      },
+      "address": "ЖК Manhattan-4, улица Айтеке би, 14"
+    },
+    {
+      "id": "branch-06-akhmet-baitursynuly-47",
+      "name": {
+        "ru": "Улица Ахмет Байтурсынулы, 47",
+        "kk": "Улица Ахмет Байтурсынулы, 47",
+        "en": "Улица Ахмет Байтурсынулы, 47"
+      },
+      "address": "Улица Ахмет Байтурсынулы, 47"
+    },
+    {
+      "id": "branch-07-abylaikhan-52",
+      "name": {
+        "ru": "Проспект Абылай хана, 52",
+        "kk": "Проспект Абылай хана, 52",
+        "en": "Проспект Абылай хана, 52"
+      },
+      "address": "Проспект Абылай хана, 52"
+    },
+    {
+      "id": "branch-08-rakymzhan-koshkarbaev-27-1",
+      "name": {
+        "ru": "Проспект Ракымжан Кошкарбаев, 27/1",
+        "kk": "Проспект Ракымжан Кошкарбаев, 27/1",
+        "en": "Проспект Ракымжан Кошкарбаев, 27/1"
+      },
+      "address": "Проспект Ракымжан Кошкарбаев, 27/1"
+    },
+    {
+      "id": "branch-09-kanysh-satpaev-24",
+      "name": {
+        "ru": "Улица Каныш Сатпаев, 24",
+        "kk": "Улица Каныш Сатпаев, 24",
+        "en": "Улица Каныш Сатпаев, 24"
+      },
+      "address": "Улица Каныш Сатпаев, 24"
+    },
+    {
+      "id": "branch-10-sauran-3-1",
+      "name": {
+        "ru": "Улица Сауран, 3/1",
+        "kk": "Улица Сауран, 3/1",
+        "en": "Улица Сауран, 3/1"
+      },
+      "address": "Улица Сауран, 3/1"
+    },
+    {
+      "id": "branch-11-ilyas-omarov-19",
+      "name": {
+        "ru": "Улица Илияс Омаров, 19",
+        "kk": "Улица Илияс Омаров, 19",
+        "en": "Улица Илияс Омаров, 19"
+      },
+      "address": "Улица Илияс Омаров, 19"
+    },
+    {
+      "id": "branch-12-kerei-zhanibek-khandar-15",
+      "name": {
+        "ru": "Улица Керей, Жанибек хандар, 15",
+        "kk": "Улица Керей, Жанибек хандар, 15",
+        "en": "Улица Керей, Жанибек хандар, 15"
+      },
+      "address": "Улица Керей, Жанибек хандар, 15"
+    },
+    {
+      "id": "branch-13-e-15-13-1",
+      "name": {
+        "ru": "Улица Е-15, 13/1",
+        "kk": "Улица Е-15, 13/1",
+        "en": "Улица Е-15, 13/1"
+      },
+      "address": "Улица Е-15, 13/1"
+    },
+    {
+      "id": "branch-14-shokana-ualikhanova-13",
+      "name": {
+        "ru": "Улица Шокана Уалиханова, 13",
+        "kk": "Улица Шокана Уалиханова, 13",
+        "en": "Улица Шокана Уалиханова, 13"
+      },
+      "address": "Улица Шокана Уалиханова, 13"
+    },
+    {
+      "id": "branch-15-sagadat-nurmagambetov-29",
+      "name": {
+        "ru": "Улица Сагадат Нурмагамбетов, 29",
+        "kk": "Улица Сагадат Нурмагамбетов, 29",
+        "en": "Улица Сагадат Нурмагамбетов, 29"
+      },
+      "address": "Улица Сагадат Нурмагамбетов, 29"
+    },
+    {
+      "id": "branch-16-bukhar-zhyrau-42",
+      "name": {
+        "ru": "Улица Бухар жырау, 42",
+        "kk": "Улица Бухар жырау, 42",
+        "en": "Улица Бухар жырау, 42"
+      },
+      "address": "Улица Бухар жырау, 42"
+    },
+    {
+      "id": "branch-17-shamshi-kaldaikakova-23a",
+      "name": {
+        "ru": "Улица Шамши Калдаяков, 23а",
+        "kk": "Улица Шамши Калдаяков, 23а",
+        "en": "Улица Шамши Калдаяков, 23а"
+      },
+      "address": "Улица Шамши Калдаяков, 23а"
+    },
+    {
+      "id": "branch-18-berdibek-sokpakbaev-5",
+      "name": {
+        "ru": "Улица Бердибек Сокпакбаев, 5",
+        "kk": "Улица Бердибек Сокпакбаев, 5",
+        "en": "Улица Бердибек Сокпакбаев, 5"
+      },
+      "address": "Улица Бердибек Сокпакбаев, 5"
+    },
+    {
+      "id": "branch-19-akhmet-baitursynuly-32-4",
+      "name": {
+        "ru": "Улица Ахмет Байтурсынулы, 32/4",
+        "kk": "Улица Ахмет Байтурсынулы, 32/4",
+        "en": "Улица Ахмет Байтурсынулы, 32/4"
+      },
+      "address": "Улица Ахмет Байтурсынулы, 32/4"
+    },
+    {
+      "id": "branch-20-bogenbay-batyra-1",
+      "name": {
+        "ru": "Проспект Богенбай батыра, 1",
+        "kk": "Проспект Богенбай батыра, 1",
+        "en": "Проспект Богенбай батыра, 1"
+      },
+      "address": "Проспект Богенбай батыра, 1"
+    }
+  ],
   "items": [
     {
       "id": "baking-savory-to-go-pirozhki-s-kartoshkoi-piece",
@@ -286,7 +469,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 350,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -300,7 +482,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 350,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -314,7 +495,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2000,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -328,7 +508,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 1900,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -342,7 +521,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 720,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -356,7 +534,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 400,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -370,7 +547,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 1700,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -384,7 +560,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 500,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -398,7 +573,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 450,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -412,7 +586,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 450,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -426,7 +599,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 1620,
       "unit": "pack",
       "size": "12 шт.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -440,7 +612,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 700,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -454,7 +625,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 700,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -468,7 +638,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 740,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -482,7 +651,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 800,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -496,7 +664,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 700,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -510,7 +677,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 410,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -524,7 +690,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 440,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -538,7 +703,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 410,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -552,7 +716,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 490,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -566,7 +729,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 490,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -580,7 +742,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 250,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -594,7 +755,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 500,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -608,7 +768,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 540,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -622,7 +781,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 500,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -636,7 +794,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 500,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -650,7 +807,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 470,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -664,7 +820,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 700,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -678,7 +833,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 700,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -692,7 +846,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 450,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -706,7 +859,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 450,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -720,7 +872,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 500,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -734,7 +885,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 450,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -748,7 +898,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 450,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -762,7 +911,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 490,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -776,7 +924,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 490,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -790,7 +937,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 490,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -804,7 +950,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 6200,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -818,7 +963,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -832,7 +976,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -846,7 +989,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -860,7 +1002,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5900,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -874,7 +1015,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -888,7 +1028,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2900,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -902,7 +1041,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -916,7 +1054,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4100,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -930,7 +1067,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -944,7 +1080,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 6100,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -958,7 +1093,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4400,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -972,7 +1106,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -986,7 +1119,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1000,7 +1132,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1014,7 +1145,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1028,7 +1158,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1042,7 +1171,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1056,7 +1184,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4900,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1070,7 +1197,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1084,7 +1210,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4200,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1098,7 +1223,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4200,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1112,7 +1236,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1126,7 +1249,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 480,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -1140,7 +1262,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 460,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1154,7 +1275,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 460,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1168,7 +1288,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 440,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1182,7 +1301,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 360,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1196,7 +1314,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 460,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1210,7 +1327,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 440,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1224,7 +1340,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 450,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1238,7 +1353,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 650,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1252,7 +1366,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5600,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1266,7 +1379,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5600,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1280,7 +1392,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1294,7 +1405,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1308,7 +1418,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4400,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1322,7 +1431,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1336,7 +1444,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5000,
       "unit": "kg",
       "size": "h -21 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1350,7 +1457,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5500,
       "unit": "piece",
       "size": "h -27 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -1364,7 +1470,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2750,
       "unit": "piece",
       "size": "h -21 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -1378,7 +1483,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5300,
       "unit": "piece",
       "size": "h -27 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1392,7 +1496,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2650,
       "unit": "piece",
       "size": "h -21 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1406,7 +1509,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5500,
       "unit": "piece",
       "size": "h -27 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1420,7 +1522,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2750,
       "unit": "piece",
       "size": "h -21 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1434,7 +1535,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5500,
       "unit": "piece",
       "size": "h -27 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1448,7 +1548,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2750,
       "unit": "piece",
       "size": "h -21 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1462,7 +1561,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4700,
       "unit": "piece",
       "size": "h -20 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1476,7 +1574,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3400,
       "unit": "piece",
       "size": "h -23 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1490,7 +1587,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "piece",
       "size": "h -23 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1504,7 +1600,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4900,
       "unit": "piece",
       "size": "h -23 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1518,7 +1613,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "piece",
       "size": "h -23 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1532,7 +1626,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3800,
       "unit": "piece",
       "size": "h -24 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1546,7 +1639,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1560,7 +1652,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "piece",
       "size": "h -24 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1574,7 +1665,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3100,
       "unit": "piece",
       "size": "22 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1588,7 +1678,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3400,
       "unit": "piece",
       "size": "h -23 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1602,7 +1691,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "piece",
       "size": "h -23 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1616,7 +1704,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "piece",
       "size": "h -23 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1630,7 +1717,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1644,7 +1730,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "piece",
       "size": "h -24 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1658,7 +1743,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "piece",
       "size": "h -20 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1672,7 +1756,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "piece",
       "size": "h -23 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1686,7 +1769,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3100,
       "unit": "piece",
       "size": "h -22 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1700,7 +1782,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3400,
       "unit": "piece",
       "size": "h -22 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1714,7 +1795,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3200,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1728,7 +1808,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3300,
       "unit": "piece",
       "size": "h -22 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1742,7 +1821,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4200,
       "unit": "piece",
       "size": "h -22 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1756,7 +1834,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 8000,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1770,7 +1847,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4900,
       "unit": "kg",
       "size": "h -21 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1784,7 +1860,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "kg",
       "size": "h -21 см.",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1798,7 +1873,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2200,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1812,7 +1886,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1826,7 +1899,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -1840,7 +1912,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1854,7 +1925,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2300,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1868,7 +1938,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2600,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1882,7 +1951,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2400,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1896,7 +1964,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2200,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1910,7 +1977,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2200,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1924,7 +1990,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3300,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1938,7 +2003,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1952,7 +2016,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 1700,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -1966,7 +2029,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1980,7 +2042,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 310,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -1994,7 +2055,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 250,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2008,7 +2068,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 200,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2022,7 +2081,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 200,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2036,7 +2094,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 300,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2050,7 +2107,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 1500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2064,7 +2120,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2078,7 +2133,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2092,7 +2146,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3300,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2106,7 +2159,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2120,7 +2172,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2134,7 +2185,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3100,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2148,7 +2198,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2162,7 +2211,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2176,7 +2224,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2190,7 +2237,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3200,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2204,7 +2250,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2218,7 +2263,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3400,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2232,7 +2276,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -2246,7 +2289,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2260,7 +2302,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2274,7 +2315,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2288,7 +2328,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3200,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2302,7 +2341,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2316,7 +2354,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4700,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2330,7 +2367,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2344,7 +2380,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2358,7 +2393,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3700,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2372,7 +2406,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2386,7 +2419,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2400,7 +2432,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2414,7 +2445,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2428,7 +2458,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2442,7 +2471,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2456,7 +2484,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2470,7 +2497,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2484,7 +2510,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2498,7 +2523,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2512,7 +2536,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2526,7 +2549,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 6300,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -2540,7 +2562,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 6300,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2554,7 +2575,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4800,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2568,7 +2588,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 6000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2582,7 +2601,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 7000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2596,7 +2614,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2610,7 +2627,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 6300,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2624,7 +2640,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 6300,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2638,7 +2653,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2400,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2652,7 +2666,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2666,7 +2679,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2000,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2680,7 +2692,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 1600,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2694,7 +2705,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2708,7 +2718,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 5100,
       "unit": "kg",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2722,7 +2731,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 19550,
       "unit": "set",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -2736,7 +2744,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 32900,
       "unit": "set",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -2750,7 +2757,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 41750,
       "unit": "set",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -2764,7 +2770,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 12000,
       "unit": "piece",
       "size": "42–43 см, 1 кг с наполнением",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -2778,7 +2783,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 11000,
       "unit": "piece",
       "size": "общий вес 3,5 кг",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -2792,7 +2796,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 6500,
       "unit": "piece",
       "size": "общий вес 3,5 кг",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -2806,7 +2809,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2820,7 +2822,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 4500,
       "unit": "piece",
       "size": "",
-      "image": "images/menu-placeholder.svg",
       "featured": true
     },
     {
@@ -2834,7 +2835,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2500,
       "unit": "jar",
       "size": "2 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2848,7 +2848,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3200,
       "unit": "jar",
       "size": "0,5 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2862,7 +2861,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2200,
       "unit": "jar",
       "size": "0,5 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2876,7 +2874,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2000,
       "unit": "jar",
       "size": "0,5 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2890,7 +2887,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2700,
       "unit": "jar",
       "size": "0,7 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2904,7 +2900,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2400,
       "unit": "jar",
       "size": "0,7 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2918,7 +2913,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2200,
       "unit": "jar",
       "size": "0,5 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2932,7 +2926,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 2300,
       "unit": "jar",
       "size": "0,5 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2946,7 +2939,6 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3000,
       "unit": "jar",
       "size": "2 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     },
     {
@@ -2960,13 +2952,15 @@ window.PAMPUSHKA_MENU_DATA = JSON.parse(String.raw`{
       "price": 3000,
       "unit": "jar",
       "size": "2 л",
-      "image": "images/menu-placeholder.svg",
       "featured": false
     }
   ]
 }`);
 window.menuCategories = window.PAMPUSHKA_MENU_DATA.categories;
+window.menuBranches = window.PAMPUSHKA_MENU_DATA.branches;
+window.PAMPUSHKA_PLACEHOLDER_IMAGE = window.PAMPUSHKA_MENU_DATA.placeholderImage;
 window.menuItems = window.PAMPUSHKA_MENU_DATA.items.map((item) => ({
   ...item,
+  image: window.PAMPUSHKA_PLACEHOLDER_IMAGE,
   name: { ru: item.name_ru, kk: item.name_kz || item.name_ru, en: item.name_en || item.name_ru }
 }));

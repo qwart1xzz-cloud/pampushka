@@ -17,7 +17,7 @@ const translations = {
     heroDescription: "Готовим с заботой, печём каждый день и бережно привозим к вашему столу.",
     halal: "Халал · приготовлено с заботой",
     galleryTitle: "Только из печи",
-    galleryHint: "Наведите курсор или коснитесь карточки",
+    galleryHint: "Нажмите +, чтобы добавить в корзину",
     seeMenu: "Посмотреть меню",
     findOnMap: "Найти нас на карте",
     infoTitle: "Pampushka — с любовью к домашнему",
@@ -109,7 +109,7 @@ const translations = {
     heroDescription: "Қамқорлықпен дайындаймыз, күн сайын пісіреміз және дастарханыңызға жеткіземіз.",
     halal: "Халал · ықыласпен дайындалған",
     galleryTitle: "Жаңа піскен",
-    galleryHint: "Карточкаға меңзерді апарыңыз немесе түртіңіз",
+    galleryHint: "Себетке қосу үшін + белгісін басыңыз",
     seeMenu: "Мәзірді көру",
     findOnMap: "Картадан табу",
     infoTitle: "Pampushka — үйдің жылылығымен",
@@ -201,7 +201,7 @@ const translations = {
     heroDescription: "Made with care, baked fresh every day, and brought thoughtfully to your table.",
     halal: "Halal · made with care",
     galleryTitle: "Fresh from the oven",
-    galleryHint: "Hover over or tap a treat",
+    galleryHint: "Press + to add an item to your cart",
     seeMenu: "Explore the menu",
     findOnMap: "Find us on the map",
     infoTitle: "Pampushka — made with a homely touch",
@@ -283,15 +283,7 @@ const cartDrawer = document.getElementById("cart-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
 const toast = document.getElementById("toast");
 let itemById = new Map(window.menuItems.map((item) => [item.id, item]));
-let branchOptions = [{
-  id: "astana-main",
-  name: {
-    ru: "Pampushka — Астана (адрес уточняется)",
-    kk: "Pampushka — Астана (мекенжайы нақтылануда)",
-    en: "Pampushka — Astana (address to be confirmed)"
-  },
-  address: null
-}];
+let branchOptions = Array.isArray(window.menuBranches) ? window.menuBranches : [];
 
 let language = readStorage("pampushka-language", "ru");
 if (!translations[language]) language = "ru";
@@ -402,6 +394,11 @@ function cartTotal() {
   return cartEntries().reduce((sum, entry) => sum + entry.item.price * entry.quantity, 0);
 }
 
+function imageMarkup(item, className, loading = "lazy") {
+  const name = escapeHtml(itemName(item));
+  return `<img class="${className}" src="${escapeHtml(item.image)}" alt="${name}" loading="${loading}" decoding="async">`;
+}
+
 function updateChrome(routeName) {
   document.documentElement.lang = language;
   document.title = text("pageTitle");
@@ -436,17 +433,14 @@ function currentRoute() {
   return { name: "home", category: "showcase", subcategory: "all" };
 }
 
-function imageMarkup(item, className, loading = "lazy") {
-  const name = escapeHtml(itemName(item));
-  return `<img class="${className}" src="${escapeHtml(item.image)}" alt="${name}" loading="${loading}" decoding="async">`;
-}
-
 function galleryCard(item) {
+  const category = window.menuCategories.find((entry) => entry.id === item.category);
   return `
     <article class="gallery-card" data-gallery-card>
       ${imageMarkup(item, "gallery-photo")}
       <div class="gallery-overlay">
         <div>
+          <span class="gallery-card-category">${escapeHtml(category ? categoryName(category) : "")}</span>
           <span class="gallery-product-name">${escapeHtml(itemName(item))}</span>
           <span class="gallery-price">${priceWithUnit(item)}</span>
         </div>
@@ -764,7 +758,10 @@ async function loadServerMenu() {
     }
 
     window.menuCategories = menu.categories;
-    window.menuItems = menu.items;
+    window.menuItems = menu.items.map((item) => ({
+      ...item,
+      image: window.PAMPUSHKA_PLACEHOLDER_IMAGE
+    }));
     itemById = new Map(window.menuItems.map((item) => [item.id, item]));
     branchOptions = branches;
     cart = readCart();
@@ -890,11 +887,10 @@ function showToast(message, success = false) {
 }
 
 function animateToCart(item, source) {
-  const image = source.closest(".gallery-card, .product-card")?.querySelector("img");
   const cartButton = document.getElementById("cart-toggle");
-  if (!image || !cartButton || !image.getBoundingClientRect().width) return;
+  if (!cartButton) return;
 
-  const start = image.getBoundingClientRect();
+  const start = source.getBoundingClientRect();
   const end = cartButton.getBoundingClientRect();
   const flyer = document.createElement("div");
   flyer.className = "fly-to-cart";

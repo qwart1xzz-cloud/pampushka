@@ -34,9 +34,35 @@ def test_menu_is_seeded(client):
     data = response.json()
     assert len(data["categories"]) == 8
     assert len(data["items"]) == 192
+    assert {item["image"] for item in data["items"]} == {"images/menu-placeholder.svg"}
     assert {category["id"] for category in data["categories"]} == {
         "showcase", "baking", "samsa", "pies", "buns", "cookies", "semifinished", "preserves"
     }
+
+    branches = client.get("/api/v1/branches")
+    assert branches.status_code == 200
+    assert [branch["address"] for branch in branches.json()] == [
+        "Проспект Улы Дала, 67",
+        "Проспект Улы Дала, 31",
+        "Улица Розы Баглановой, 6/4",
+        "1-й переулок Степана Разина, 18Б",
+        "ЖК Manhattan-4, улица Айтеке би, 14",
+        "Улица Ахмет Байтурсынулы, 47",
+        "Проспект Абылай хана, 52",
+        "Проспект Ракымжан Кошкарбаев, 27/1",
+        "Улица Каныш Сатпаев, 24",
+        "Улица Сауран, 3/1",
+        "Улица Илияс Омаров, 19",
+        "Улица Керей, Жанибек хандар, 15",
+        "Улица Е-15, 13/1",
+        "Улица Шокана Уалиханова, 13",
+        "Улица Сагадат Нурмагамбетов, 29",
+        "Улица Бухар жырау, 42",
+        "Улица Шамши Калдаяков, 23а",
+        "Улица Бердибек Сокпакбаев, 5",
+        "Улица Ахмет Байтурсынулы, 32/4",
+        "Проспект Богенбай батыра, 1",
+    ]
 
     products = {item["name"]["ru"]: item for item in data["items"]}
     assert products["Пирожки с картошкой"]["price"] == 350
@@ -105,13 +131,13 @@ def test_public_order_validates_and_uses_database_prices(client):
             "customer_phone": "+7 700 000 00 00",
             "order_type": "onsite",
             "preferred_time": "19:00",
-            "branch_id": "astana-main",
+            "branch_id": "branch-01-uly-dala-67",
             "payment_method": "jusan",
             "items": [{"product_id": "samsa-piece-samsa-s-myasom-uigurskaya-piece", "quantity": 1}],
         },
     )
     assert onsite.status_code == 201
-    assert onsite.json()["branch"]["id"] == "astana-main"
+    assert onsite.json()["branch"]["id"] == "branch-01-uly-dala-67"
     assert onsite.json()["subtotal"] == 480
 
     by_weight = client.post(
